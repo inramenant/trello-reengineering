@@ -24,7 +24,14 @@ const TaskCard = ({ boardId, columnId, task }) => {
         <>
           <p>{task.title}</p>
           <div className="task-actions">
-            <button onClick={() => setEditing(true)}>✏️</button>
+            <button
+              onClick={() => {
+                setNewTitle(task.title);
+                setEditing(true);
+              }}
+            >
+              ✏️
+            </button>
             <button onClick={() => actions.deleteTask(boardId, columnId, task.id)}>🗑️</button>
           </div>
           <Task

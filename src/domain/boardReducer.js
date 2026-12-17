@@ -33,6 +33,12 @@ export const ActionType = Object.freeze({
 /** A name is accepted when it contains at least one non-blank character. */
 export const isValidName = (name) => typeof name === 'string' && name.trim().length > 0;
 
+/** Normalises user-entered names: surrounding whitespace is never stored. */
+const clean = (name) => name.trim();
+
+/** Applies `fn` only when `name` is valid; otherwise the state is returned unchanged. */
+const ifValid = (state, name, fn) => (isValidName(name) ? fn(clean(name)) : state);
+
 // ---------- immutable update helpers (the only place that knows the nesting) ----------
 const updateBoard = (state, boardId, fn) => ({
   ...state,
@@ -72,17 +78,29 @@ export const moveTask = (columns, source, destination) => {
 
 // ---------- reducer ----------
 const addBoard = (state, p) =>
-  isValidName(p.name) ? { ...state, boards: [...state.boards, { id: p.id, name: p.name, columns: [] }] } : state;
+  ifValid(state, p.name, (name) => ({ ...state, boards: [...state.boards, { id: p.id, name, columns: [] }] }));
 
 const addColumn = (state, p) =>
-  isValidName(p.name)
-    ? updateBoard(state, p.boardId, (b) => ({ ...b, columns: [...b.columns, { id: p.id, name: p.name, tasks: [] }] }))
-    : state;
+  ifValid(state, p.name, (name) =>
+    updateBoard(state, p.boardId, (b) => ({ ...b, columns: [...b.columns, { id: p.id, name, tasks: [] }] })));
 
 const addTask = (state, p) =>
-  isValidName(p.title)
-    ? updateTasks(state, p.boardId, p.columnId, (tasks) => [...tasks, { id: p.id, title: p.title, completed: false }])
-    : state;
+  ifValid(state, p.title, (title) =>
+    updateTasks(state, p.boardId, p.columnId, (tasks) => [...tasks, { id: p.id, title, completed: false }]));
+
+const renameBoard = (state, p) =>
+  ifValid(state, p.name, (name) => updateBoard(state, p.boardId, (b) => ({ ...b, name })));
+
+const renameColumn = (state, p) =>
+  ifValid(state, p.name, (name) => updateColumn(state, p.boardId, p.columnId, (c) => ({ ...c, name })));
+
+/** Merges task changes; a title change must be a valid name and is trimmed. */
+const updateTask = (state, p) => {
+  const { title, ...rest } = p.changes ?? {};
+  if (title === undefined) return updateTasks(state, p.boardId, p.columnId, mapTask(p.taskId, (t) => ({ ...t, ...rest })));
+  return ifValid(state, title, (clean) =>
+    updateTasks(state, p.boardId, p.columnId, mapTask(p.taskId, (t) => ({ ...t, ...rest, title: clean }))));
+};
 
 const moveTaskInBoard = (state, p) => {
   const board = state.boards.find((b) => b.id === p.boardId);
@@ -93,17 +111,16 @@ const moveTaskInBoard = (state, p) => {
 /** One small handler per action type keeps every transition independently simple. */
 const handlers = {
   [ActionType.BOARD_ADDED]: addBoard,
-  [ActionType.BOARD_RENAMED]: (s, p) => updateBoard(s, p.boardId, (b) => ({ ...b, name: p.name })),
+  [ActionType.BOARD_RENAMED]: renameBoard,
   [ActionType.BOARD_DELETED]: (s, p) => ({ ...s, boards: s.boards.filter((b) => b.id !== p.boardId) }),
   [ActionType.BOARD_OPENED]: (s, p) => ({ ...s, activeBoardId: p.boardId }),
   [ActionType.BOARD_CLOSED]: (s) => ({ ...s, activeBoardId: null }),
   [ActionType.COLUMN_ADDED]: addColumn,
-  [ActionType.COLUMN_RENAMED]: (s, p) => updateColumn(s, p.boardId, p.columnId, (c) => ({ ...c, name: p.name })),
+  [ActionType.COLUMN_RENAMED]: renameColumn,
   [ActionType.COLUMN_DELETED]: (s, p) =>
     updateBoard(s, p.boardId, (b) => ({ ...b, columns: b.columns.filter((c) => c.id !== p.columnId) })),
   [ActionType.TASK_ADDED]: addTask,
-  [ActionType.TASK_UPDATED]: (s, p) =>
-    updateTasks(s, p.boardId, p.columnId, mapTask(p.taskId, (t) => ({ ...t, ...p.changes }))),
+  [ActionType.TASK_UPDATED]: updateTask,
   [ActionType.TASK_TOGGLED]: (s, p) =>
     updateTasks(s, p.boardId, p.columnId, mapTask(p.taskId, (t) => ({ ...t, completed: !t.completed }))),
   [ActionType.TASK_DELETED]: (s, p) =>

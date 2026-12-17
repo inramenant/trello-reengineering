@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Droppable, Draggable } from '@hello-pangea/dnd';
 import { useBoards } from '../context/boardContext';
-import { isValidName } from '../domain/boardReducer';
 import TaskCard from './TaskCard';
 import '../styles/Column.css';
 
@@ -12,7 +11,6 @@ const Column = ({ boardId, column }) => {
   const [newName, setNewName] = useState(column.name);
 
   const addTask = () => {
-    if (!isValidName(newTaskName)) return;
     actions.addTask(boardId, column.id, newTaskName);
     setNewTaskName('');
   };
@@ -36,7 +34,14 @@ const Column = ({ boardId, column }) => {
       ) : (
         <h3>
           {column.name}
-          <button onClick={() => setEditing(true)}>✏️</button>
+          <button
+            onClick={() => {
+              setNewName(column.name);
+              setEditing(true);
+            }}
+          >
+            ✏️
+          </button>
           <button onClick={deleteColumn}>🗑️</button>
         </h3>
       )}

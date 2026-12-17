@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { DragDropContext } from '@hello-pangea/dnd';
 import { useBoards } from '../context/boardContext';
-import { isValidName } from '../domain/boardReducer';
 import Column from './Column';
 import { toMove } from './dndAdapter';
 import '../styles/Board.css';
@@ -11,7 +10,6 @@ const Board = ({ board }) => {
   const [newColumnName, setNewColumnName] = useState('');
 
   const addColumn = () => {
-    if (!isValidName(newColumnName)) return;
     actions.addColumn(board.id, newColumnName);
     setNewColumnName('');
   };

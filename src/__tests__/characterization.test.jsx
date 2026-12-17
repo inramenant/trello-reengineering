@@ -162,13 +162,26 @@ describe('board and columns', () => {
     expect(columnNames()).toEqual(['Todo', 'Done']);
   });
 
-  test('LEGACY-BUG: a rejected blank name stays in the input and names are not trimmed', async () => {
+  // FIXED (was LEGACY-BUG: a rejected blank name stays in the input and names are not trimmed)
+  test('a rejected blank name clears the input and names are trimmed', async () => {
     renderApp();
     await addBoard('Sprint');
     await openBoard('Sprint');
     await addColumn('  ');
-    await addColumn('Done');
-    expect(columnNames()).toEqual(['  Done']);
+    expect(screen.getByPlaceholderText('Имя колонки')).toHaveValue('');
+    await addColumn('  Done ');
+    expect(columnNames()).toEqual(['Done']);
+  });
+
+  test('renaming a column to a blank name keeps the old name', async () => {
+    await setupBoard();
+    const col = column('Todo');
+    await userEvent.click(within(col.querySelector('h3')).getByText('✏️'));
+    const input = within(col).getByDisplayValue('Todo');
+    await userEvent.clear(input);
+    await userEvent.type(input, '   ');
+    await userEvent.click(within(input.parentElement).getByText('Сохранить'));
+    expect(columnNames()).toEqual(['Todo', 'Done']);
   });
 
   test('renames a column', async () => {

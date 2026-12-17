@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useBoards } from '../context/boardContext';
-import { isValidName } from '../domain/boardReducer';
 import '../styles/BoardList.css';
 
 const stop = (e) => e.stopPropagation();
@@ -12,7 +11,6 @@ const BoardList = () => {
   const [editedName, setEditedName] = useState('');
 
   const addBoard = () => {
-    if (!isValidName(newBoardName)) return;
     actions.addBoard(newBoardName);
     setNewBoardName('');
   };
