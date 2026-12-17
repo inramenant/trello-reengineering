@@ -37,7 +37,7 @@ Raw evidence: `baseline/` and `after/`.
 | Places that rebuild the nested `columns` array | 10 in 3 UI components | 3: two private helpers in `domain/boardReducer.js` and one render loop (`Board.jsx`) | Every state change now goes through one module |
 | Components that know the board data shape | 3 (Board, Column, TaskCard) | 0 | Components call intention-revealing actions |
 | Avg function length | 10.1 lines | 5.3 lines | −48% |
-| Max function length | 85 lines | 75 lines | longest is still a component's render function |
+| Max function length | 85 lines (`Column`) | 75 lines (`Column`) | components over 40 lines: 4 → 3; `TaskCard` 62 → 47. Their length is now mostly accessible JSX markup |
 | Avg / max cyclomatic complexity | 1.57 / 7 | 1.53 / 7 | no function exceeds the gate of 8 |
 | Functions with CC > 5 | 1 | 3 | `Task` render (7), `moveTask` (6), `loadState` (6). The last two are new, tested error handling |
 | Prop-drilling depth of `updateBoardColumns` | 3 levels | 0 (context + actions) | |

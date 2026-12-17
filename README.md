@@ -15,6 +15,7 @@ modernised from a legacy Create React App project as the final project for
 
 Full numbers: [docs/evidence/comparison.md](docs/evidence/comparison.md).
 
+
 ## Requirements
 
 - Node.js **22.12 or newer** (tested with 26.15.1) and npm
