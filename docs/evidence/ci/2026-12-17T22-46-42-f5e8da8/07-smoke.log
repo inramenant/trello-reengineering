@@ -1,0 +1,14 @@
+server: http://127.0.0.1:64948 (mirrors deploy/nginx.conf)
+PASS  GET /healthz -> 200 "ok"
+PASS  GET / -> 200 text/html
+PASS  index.html references a hashed JS bundle
+PASS  header Content-Security-Policy
+PASS  header X-Content-Type-Options
+PASS  header X-Frame-Options
+PASS  header Referrer-Policy
+PASS  header Permissions-Policy
+PASS  header Cross-Origin-Opener-Policy
+PASS  index.html is not cached (Cache-Control: no-cache)
+PASS  GET /assets/index-Yt8qboQR.js -> 200, immutable cache
+PASS  unknown route falls back to index.html (SPA)
+PASS  missing asset -> 404 (no fallback)

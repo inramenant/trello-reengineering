@@ -1,0 +1,413 @@
+$ npm run coverage
+
+> trello-reengineered@0.2.0 coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.2 C:/Users/inramenant/Desktop/IITU/trello_reeng/repo
+      Coverage enabled with v8
+
+ ❯ src/domain/boardReducer.test.js (29 tests | 7 failed) 21ms
+   ❯ columns (3)
+     × add in order, rename, delete 9ms
+   ❯ tasks (4)
+     × add appends a new incomplete task 1ms
+     × update merges changes, toggle flips completion, delete removes 1ms
+   ❯ moving tasks (5)
+     × reorder within a column 0ms
+     × move across columns at the drop index 0ms
+   ❯ name normalisation (fix for LEGACY-BUG 4) (6)
+     × renames are trimmed 1ms
+     × description-only updates do not touch the title 1ms
+ ❯ src/__tests__/characterization.test.jsx (23 tests | 8 failed) 15239ms
+   ❯ board list (7)
+     × boards, columns and tasks survive a reload 761ms
+   ❯ board and columns (7)
+     × renames a column 972ms
+     × board content survives navigating back to the list and in again 882ms
+   ❯ tasks (6)
+     × adds tasks to the end of a column and ignores blank titles 879ms
+     × renames a task 1039ms
+   ❯ drag and drop (onDragEnd) (3)
+     × reorders inside a column 771ms
+     × moves a task to another column at the drop index 737ms
+     × dropping outside any column changes nothing 711ms
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  15 failed | 57 passed (72)
+   Start at  03:47:31
+   Duration  16.50s (tests 74%, environment 18%, setup 3%, import 2%, transform 2%, worker 1%)
+
+Error: useBoards must be used inside <AppProvider>
+    at useBoards (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/boardContext.js:8:19)
+    at Probe (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/AppContext.test.jsx:7:45)
+    at renderWithHooks (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:20103:13)
+    at beginWork (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\generated\idl\EventListener.js:26:30)
+    at innerInvokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:402:16)
+    at invokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:347:3)
+    at HTMLUnknownElementImpl._dispatch (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:296:9)
+Error: useBoards must be used inside <AppProvider>
+    at useBoards (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/boardContext.js:8:19)
+    at Probe (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/AppContext.test.jsx:7:45)
+    at renderWithHooks (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:20103:13)
+    at beginWork (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\generated\idl\EventListener.js:26:30)
+    at innerInvokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:402:16)
+    at invokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:347:3)
+    at HTMLUnknownElementImpl._dispatch (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:296:9)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/domain/boardReducer.test.js > columns > add in order, rename, delete
+AssertionError: expected { id: 'id2', name: 'Backlog', …(1) } to match object { name: 'Backlog', tasks: [ …(2) ] }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "name": "Backlog",
+    "tasks": [
+      {
+-       "title": "A",
++       "title": "B",
+      },
+      {
+-       "title": "B",
++       "title": "A",
+      },
+    ],
+  }
+
+ ❯ src/domain/boardReducer.test.js:62:33
+     60|     expect(board(s).columns.map((c) => c.name)).toEqual(['Todo', 'Done…
+     61|     s = boardReducer(s, { type: T.COLUMN_RENAMED, payload: { boardId: …
+     62|     expect(board(s).columns[0]).toMatchObject({ name: 'Backlog', tasks…
+       |                                 ^
+     63|     s = boardReducer(s, { type: T.COLUMN_DELETED, payload: { boardId: …
+     64|     expect(board(s).columns.map((c) => c.id)).toEqual(['id3']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  src/domain/boardReducer.test.js > tasks > add appends a new incomplete task
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "completed": false,
+-     "id": "id4",
+-     "title": "A",
++     "id": "id5",
++     "title": "B",
+    },
+    {
+      "completed": false,
+-     "id": "id5",
+-     "title": "B",
++     "id": "id4",
++     "title": "A",
+    },
+  ]
+
+ ❯ src/domain/boardReducer.test.js:82:39
+     80|   test('add appends a new incomplete task', () => {
+     81|     const s = seeded();
+     82|     expect(board(s).columns[0].tasks).toEqual([
+       |                                       ^
+     83|       { id: 'id4', title: 'A', completed: false },
+     84|       { id: 'id5', title: 'B', completed: false },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  src/domain/boardReducer.test.js > tasks > update merges changes, toggle flips completion, delete removes
+AssertionError: expected { id: 'id5', title: 'B', …(1) } to deeply equal { id: 'id4', title: 'A2', …(2) }
+
+- Expected
++ Received
+
+  {
+    "completed": false,
+-   "description": "d",
+-   "id": "id4",
+-   "title": "A2",
++   "id": "id5",
++   "title": "B",
+  }
+
+ ❯ src/domain/boardReducer.test.js:95:42
+     93|   test('update merges changes, toggle flips completion, delete removes…
+     94|     let s = seeded((a) => a.updateTask('id1', 'id2', 'id4', { title: '…
+     95|     expect(board(s).columns[0].tasks[0]).toEqual({ id: 'id4', title: '…
+       |                                          ^
+     96|     s = boardReducer(s, { type: T.TASK_TOGGLED, payload: { boardId: 'i…
+     97|     expect(board(s).columns[0].tasks[0].completed).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  src/domain/boardReducer.test.js > moving tasks > reorder within a column
+AssertionError: expected [ 'A', 'B' ] to deeply equal [ 'B', 'A' ]
+
+- Expected
++ Received
+
+  [
+-   "B",
+    "A",
++   "B",
+  ]
+
+ ❯ src/domain/boardReducer.test.js:116:30
+    114|   test('reorder within a column', () => {
+    115|     const s = move(seeded(), { columnId: 'id2', index: 0 }, { columnId…
+    116|     expect(titles(s, 'id2')).toEqual(['B', 'A']);
+       |                              ^
+    117|   });
+    118|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  src/domain/boardReducer.test.js > moving tasks > move across columns at the drop index
+AssertionError: expected [ 'B' ] to deeply equal [ 'A' ]
+
+- Expected
++ Received
+
+  [
+-   "A",
++   "B",
+  ]
+
+ ❯ src/domain/boardReducer.test.js:121:30
+    119|   test('move across columns at the drop index', () => {
+    120|     const s = move(seeded(), { columnId: 'id2', index: 1 }, { columnId…
+    121|     expect(titles(s, 'id2')).toEqual(['A']);
+       |                              ^
+    122|     expect(titles(s, 'id3')).toEqual(['B']);
+    123|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  src/domain/boardReducer.test.js > name normalisation (fix for LEGACY-BUG 4) > renames are trimmed
+AssertionError: expected 'B' to be 'Y' // Object.is equality
+
+Expected: "Y"
+Received: "B"
+
+ ❯ src/domain/boardReducer.test.js:164:48
+    162|     s = boardReducer(s, { type: T.TASK_UPDATED, payload: { boardId: 'i…
+    163|     expect(board(s).name).toBe('X');
+    164|     expect(board(s).columns[0].tasks[0].title).toBe('Y');
+       |                                                ^
+    165|   });
+    166|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  src/domain/boardReducer.test.js > name normalisation (fix for LEGACY-BUG 4) > description-only updates do not touch the title
+AssertionError: expected { id: 'id5', title: 'B', …(1) } to match object { title: 'A', description: 'd' }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "description": "d",
+-   "title": "A",
++   "title": "B",
+  }
+
+ ❯ src/domain/boardReducer.test.js:169:42
+    167|   test('description-only updates do not touch the title', () => {
+    168|     const s = boardReducer(seeded(), { type: T.TASK_UPDATED, payload: …
+    169|     expect(board(s).columns[0].tasks[0]).toMatchObject({ title: 'A', d…
+       |                                          ^
+    170|   });
+    171| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  src/__tests__/characterization.test.jsx > board list > boards, columns and tasks survive a reload
+AssertionError: expected [ 'B', 'A' ] to deeply equal [ 'A', 'B' ]
+
+- Expected
++ Received
+
+  [
+-   "A",
+    "B",
++   "A",
+  ]
+
+ ❯ src/__tests__/characterization.test.jsx:134:32
+    132|     renderApp();
+    133|     expect(screen.getByText('Доска: Sprint')).toBeInTheDocument();
+    134|     expect(taskTitles('Todo')).toEqual(['A', 'B']);
+       |                                ^
+    135|   });
+    136| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  src/__tests__/characterization.test.jsx > board and columns > renames a column
+AssertionError: expected [ 'B', 'A' ] to deeply equal [ 'A', 'B' ]
+
+- Expected
++ Received
+
+  [
+-   "A",
+    "B",
++   "A",
+  ]
+
+ ❯ src/__tests__/characterization.test.jsx:193:35
+    191|     await userEvent.click(within(input.parentElement).getByText('Сохра…
+    192|     expect(column('Backlog')).toBeInTheDocument();
+    193|     expect(taskTitles('Backlog')).toEqual(['A', 'B']);
+       |                                   ^
+    194|   });
+    195|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  src/__tests__/characterization.test.jsx > board and columns > board content survives navigating back to the list and in again
+AssertionError: expected [ 'B', 'A' ] to deeply equal [ 'A', 'B' ]
+
+- Expected
++ Received
+
+  [
+-   "A",
+    "B",
++   "A",
+  ]
+
+ ❯ src/__tests__/characterization.test.jsx:208:32
+    206|     await userEvent.click(screen.getByText('↩️'));
+    207|     await openBoard('Sprint');
+    208|     expect(taskTitles('Todo')).toEqual(['A', 'B']);
+       |                                ^
+    209|   });
+    210| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  src/__tests__/characterization.test.jsx > tasks > adds tasks to the end of a column and ignores blank titles
+AssertionError: expected [ 'B', 'A' ] to deeply equal [ 'A', 'B' ]
+
+- Expected
++ Received
+
+  [
+-   "A",
+    "B",
++   "A",
+  ]
+
+ ❯ src/__tests__/characterization.test.jsx:217:32
+    215|     await setupBoard();
+    216|     await addTask('Todo', '   ');
+    217|     expect(taskTitles('Todo')).toEqual(['A', 'B']);
+       |                                ^
+    218|     expect(taskTitles('Done')).toEqual([]);
+    219|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  src/__tests__/characterization.test.jsx > tasks > renames a task
+AssertionError: expected [ 'B', 'A2' ] to deeply equal [ 'A2', 'B' ]
+
+- Expected
++ Received
+
+  [
+-   "A2",
+    "B",
++   "A2",
+  ]
+
+ ❯ src/__tests__/characterization.test.jsx:228:32
+    226|     await userEvent.type(input, 'A2');
+    227|     await userEvent.click(within(input.parentElement).getByText('Сохра…
+    228|     expect(taskTitles('Todo')).toEqual(['A2', 'B']);
+       |                                ^
+    229|   });
+    230|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  src/__tests__/characterization.test.jsx > drag and drop (onDragEnd) > reorders inside a column
+AssertionError: expected [ 'A', 'B' ] to deeply equal [ 'B', 'A' ]
+
+- Expected
++ Received
+
+  [
+-   "B",
+    "A",
++   "B",
+  ]
+
+ ❯ src/__tests__/characterization.test.jsx:278:32
+    276|     const { todo } = ids();
+    277|     drag({ droppableId: todo, index: 0 }, { droppableId: todo, index: …
+    278|     expect(taskTitles('Todo')).toEqual(['B', 'A']);
+       |                                ^
+    279|   });
+    280|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  src/__tests__/characterization.test.jsx > drag and drop (onDragEnd) > moves a task to another column at the drop index
+AssertionError: expected [ 'B' ] to deeply equal [ 'A' ]
+
+- Expected
++ Received
+
+  [
+-   "A",
++   "B",
+  ]
+
+ ❯ src/__tests__/characterization.test.jsx:285:32
+    283|     const { todo, done } = ids();
+    284|     drag({ droppableId: todo, index: 1 }, { droppableId: done, index: …
+    285|     expect(taskTitles('Todo')).toEqual(['A']);
+       |                                ^
+    286|     expect(taskTitles('Done')).toEqual(['B']);
+    287|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  src/__tests__/characterization.test.jsx > drag and drop (onDragEnd) > dropping outside any column changes nothing
+AssertionError: expected [ 'B', 'A' ] to deeply equal [ 'A', 'B' ]
+
+- Expected
++ Received
+
+  [
+-   "A",
+    "B",
++   "A",
+  ]
+
+ ❯ src/__tests__/characterization.test.jsx:293:32
+    291|     const { todo } = ids();
+    292|     drag({ droppableId: todo, index: 0 }, null);
+    293|     expect(taskTitles('Todo')).toEqual(['A', 'B']);
+       |                                ^
+    294|   });
+    295| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+
+exit code: 1

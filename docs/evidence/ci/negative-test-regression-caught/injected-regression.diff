@@ -1,0 +1,13 @@
+diff --git a/src/domain/boardReducer.js b/src/domain/boardReducer.js
+index e2d4239..af9ab9f 100644
+--- a/src/domain/boardReducer.js
++++ b/src/domain/boardReducer.js
+@@ -86,7 +86,7 @@ const addColumn = (state, p) =>
+ 
+ const addTask = (state, p) =>
+   ifValid(state, p.title, (title) =>
+-    updateTasks(state, p.boardId, p.columnId, (tasks) => [...tasks, { id: p.id, title, completed: false }]));
++    updateTasks(state, p.boardId, p.columnId, (tasks) => [{ id: p.id, title, completed: false }, ...tasks]));
+ 
+ const renameBoard = (state, p) =>
+   ifValid(state, p.name, (name) => updateBoard(state, p.boardId, (b) => ({ ...b, name })));

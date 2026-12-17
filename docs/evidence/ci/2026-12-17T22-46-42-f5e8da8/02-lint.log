@@ -1,0 +1,7 @@
+$ npm run lint
+
+> trello-reengineered@0.2.0 lint
+> eslint . --max-warnings 0
+
+
+exit code: 0
