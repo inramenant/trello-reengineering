@@ -1,0 +1,11 @@
+Package                      Current  Wanted   Latest  Location                                  Depended by
+@testing-library/dom          10.4.0  10.4.2   10.4.2  node_modules/@testing-library/dom         repo
+@testing-library/jest-dom      6.6.3   6.9.1    8.0.0  node_modules/@testing-library/jest-dom    repo
+@testing-library/react        16.3.0  16.3.3   16.3.3  node_modules/@testing-library/react       repo
+@testing-library/user-event   13.5.0  13.5.0  14.6.15  node_modules/@testing-library/user-event  repo
+autoprefixer                 10.4.21  10.7.1   10.7.1  node_modules/autoprefixer                 repo
+postcss                        8.5.3  8.5.35   8.5.35  node_modules/postcss                      repo
+react                         18.3.1  18.3.1   19.3.1  node_modules/react                        repo
+react-dom                     18.3.1  18.3.1   19.3.1  node_modules/react-dom                    repo
+tailwindcss                    4.1.4   4.3.5    4.3.5  node_modules/tailwindcss                  repo
+web-vitals                     2.1.4   2.1.4    6.2.3  node_modules/web-vitals                   repo

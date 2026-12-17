@@ -1,0 +1,11 @@
+{
+  "name": "metrics-tool",
+  "private": true,
+  "type": "module",
+  "description": "Standalone, version-pinned code metrics used for both baseline and after measurements",
+  "scripts": { "metrics": "node metrics.mjs" },
+  "dependencies": {
+    "eslint": "9.39.1",
+    "jscpd": "4.0.5"
+  }
+}

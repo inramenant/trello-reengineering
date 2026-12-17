@@ -1,0 +1,155 @@
+{
+  "label": "v0.1.0-legacy baseline",
+  "measuredAt": "2026-12-17T22:12:21.415Z",
+  "srcDir": "src",
+  "size": {
+    "files": 9,
+    "loc": 462,
+    "sloc": 398
+  },
+  "complexity": {
+    "functions": 63,
+    "avgCyclomatic": 1.57,
+    "maxCyclomatic": 7,
+    "functionsOver5": 1,
+    "maxNestingDepth": 1,
+    "maxFunctionLength": 85,
+    "avgFunctionLength": 10.1
+  },
+  "duplication": {
+    "clones": 3,
+    "duplicatedLines": 19,
+    "percentage": 3.32
+  },
+  "smells": {
+    "columnRebuildSites": 10
+  },
+  "perFile": [
+    {
+      "file": "App.jsx",
+      "loc": 21,
+      "sloc": 15,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "components/Board.jsx",
+      "loc": 94,
+      "sloc": 79,
+      "columnRebuildSites": 3
+    },
+    {
+      "file": "components/BoardList.jsx",
+      "loc": 83,
+      "sloc": 75,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "components/Column.jsx",
+      "loc": 103,
+      "sloc": 90,
+      "columnRebuildSites": 3
+    },
+    {
+      "file": "components/Task.jsx",
+      "loc": 44,
+      "sloc": 38,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "components/TaskCard.jsx",
+      "loc": 74,
+      "sloc": 66,
+      "columnRebuildSites": 4
+    },
+    {
+      "file": "context/AppContext.jsx",
+      "loc": 15,
+      "sloc": 11,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "index.js",
+      "loc": 14,
+      "sloc": 12,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "reportWebVitals.js",
+      "loc": 14,
+      "sloc": 12,
+      "columnRebuildSites": 0
+    }
+  ],
+  "topFunctions": [
+    {
+      "file": "components/Task.jsx",
+      "line": 4,
+      "name": "Arrow function",
+      "complexity": 7,
+      "length": 35
+    },
+    {
+      "file": "components/Board.jsx",
+      "line": 28,
+      "name": "Arrow function",
+      "complexity": 5,
+      "length": 25
+    },
+    {
+      "file": "components/Board.jsx",
+      "line": 50,
+      "name": "Arrow function",
+      "complexity": 3,
+      "length": 5
+    },
+    {
+      "file": "components/TaskCard.jsx",
+      "line": 5,
+      "name": "Arrow function",
+      "complexity": 3,
+      "length": 62
+    },
+    {
+      "file": "reportWebVitals.js",
+      "line": 1,
+      "name": "Arrow function",
+      "complexity": 3,
+      "length": 11
+    },
+    {
+      "file": "App.jsx",
+      "line": 7,
+      "name": "Function 'App'",
+      "complexity": 2,
+      "length": 9
+    },
+    {
+      "file": "components/Board.jsx",
+      "line": 13,
+      "name": "Arrow function",
+      "complexity": 2,
+      "length": 1
+    },
+    {
+      "file": "components/Board.jsx",
+      "line": 17,
+      "name": "Arrow function",
+      "complexity": 2,
+      "length": 10
+    },
+    {
+      "file": "components/Board.jsx",
+      "line": 42,
+      "name": "Arrow function",
+      "complexity": 2,
+      "length": 2
+    },
+    {
+      "file": "components/BoardList.jsx",
+      "line": 11,
+      "name": "Arrow function",
+      "complexity": 2,
+      "length": 10
+    }
+  ]
+}

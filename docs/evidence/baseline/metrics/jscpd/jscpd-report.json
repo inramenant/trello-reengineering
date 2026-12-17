@@ -1,0 +1,353 @@
+{
+  "statistics": {
+    "detectionDate": "2026-12-17T22:12:21.369Z",
+    "formats": {
+      "javascript": {
+        "sources": {
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/AppContext.jsx": {
+            "lines": 0,
+            "tokens": 11,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/components/TaskCard.jsx": {
+            "lines": 12,
+            "tokens": 150,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/components/Task.jsx": {
+            "lines": 16,
+            "tokens": 185,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/components/Column.jsx": {
+            "lines": 53,
+            "tokens": 392,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/components/BoardList.jsx": {
+            "lines": 28,
+            "tokens": 271,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/components/Board.jsx": {
+            "lines": 21,
+            "tokens": 172,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/reportWebVitals.js": {
+            "lines": 12,
+            "tokens": 113,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/index.js": {
+            "lines": 12,
+            "tokens": 103,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/App.jsx": {
+            "lines": 0,
+            "tokens": 3,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 154,
+          "tokens": 1400,
+          "sources": 9,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "jsx": {
+        "sources": {
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/AppContext.jsx": {
+            "lines": 13,
+            "tokens": 132,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/components/TaskCard.jsx": {
+            "lines": 72,
+            "tokens": 822,
+            "sources": 1,
+            "clones": 6,
+            "duplicatedLines": 38,
+            "duplicatedTokens": 420,
+            "percentage": 52.78,
+            "percentageTokens": 51.09,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/components/Task.jsx": {
+            "lines": 42,
+            "tokens": 425,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/components/Column.jsx": {
+            "lines": 101,
+            "tokens": 893,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/components/BoardList.jsx": {
+            "lines": 81,
+            "tokens": 742,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/components/Board.jsx": {
+            "lines": 92,
+            "tokens": 976,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/App.jsx": {
+            "lines": 18,
+            "tokens": 169,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 419,
+          "tokens": 4159,
+          "sources": 7,
+          "clones": 3,
+          "duplicatedLines": 19,
+          "duplicatedTokens": 210,
+          "percentage": 4.53,
+          "percentageTokens": 5.05,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      }
+    },
+    "total": {
+      "lines": 573,
+      "tokens": 5559,
+      "sources": 16,
+      "clones": 3,
+      "duplicatedLines": 19,
+      "duplicatedTokens": 210,
+      "percentage": 3.32,
+      "percentageTokens": 3.78,
+      "newDuplicatedLines": 0,
+      "newClones": 0
+    }
+  },
+  "duplicates": [
+    {
+      "format": "jsx",
+      "lines": 8,
+      "fragment": ");\n    const updatedColumns = board.columns.map((col) =>\n        col.id === column.id ? { ...col, tasks: updatedTasks } : col\n    );\n        updateBoardColumns(updatedColumns);\n};\n\nconst saveNewTitle",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src\\components\\TaskCard.jsx",
+        "start": 20,
+        "end": 27,
+        "startLoc": {
+          "line": 20,
+          "column": 3,
+          "position": 271
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 13,
+          "position": 340
+        }
+      },
+      "secondFile": {
+        "name": "src\\components\\TaskCard.jsx",
+        "start": 12,
+        "end": 19,
+        "startLoc": {
+          "line": 12,
+          "column": 5,
+          "position": 163
+        },
+        "endLoc": {
+          "line": 19,
+          "column": 11,
+          "position": 232
+        }
+      }
+    },
+    {
+      "format": "jsx",
+      "lines": 7,
+      "fragment": "} : t\n    );\n    const updatedColumns = board.columns.map((col) =>\n        col.id === column.id ? { ...col, tasks: updatedTasks } : col\n    );\n    updateBoardColumns(updatedColumns);\n    setEditing",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src\\components\\TaskCard.jsx",
+        "start": 29,
+        "end": 35,
+        "startLoc": {
+          "line": 29,
+          "column": 2,
+          "position": 394
+        },
+        "endLoc": {
+          "line": 35,
+          "column": 11,
+          "position": 465
+        }
+      },
+      "secondFile": {
+        "name": "src\\components\\TaskCard.jsx",
+        "start": 11,
+        "end": 17,
+        "startLoc": {
+          "line": 11,
+          "column": 2,
+          "position": 156
+        },
+        "endLoc": {
+          "line": 17,
+          "column": 2,
+          "position": 226
+        }
+      }
+    },
+    {
+      "format": "jsx",
+      "lines": 7,
+      "fragment": ": t\n                );\n                const updatedColumns = board.columns.map((col) =>\n                col.id === column.id ? { ...col, tasks: updatedTasks } : col\n                );\n                updateBoardColumns(updatedColumns);\n            }}",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src\\components\\TaskCard.jsx",
+        "start": 58,
+        "end": 64,
+        "startLoc": {
+          "line": 58,
+          "column": 2,
+          "position": 712
+        },
+        "endLoc": {
+          "line": 64,
+          "column": 2,
+          "position": 782
+        }
+      },
+      "secondFile": {
+        "name": "src\\components\\TaskCard.jsx",
+        "start": 11,
+        "end": 17,
+        "startLoc": {
+          "line": 11,
+          "column": 2,
+          "position": 158
+        },
+        "endLoc": {
+          "line": 17,
+          "column": 2,
+          "position": 227
+        }
+      }
+    }
+  ]
+}
