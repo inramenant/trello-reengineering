@@ -3,7 +3,7 @@
 > Course: SFT7303 Software Development Management and Reengineering. Topic 15: *Integrated
 > reengineering of an existing application*, also covering topics 2 (technical debt), 7 (data layer),
 > 10 (regression testing) and 14 (dependency modernization).
-> Author: _‹student name, group›_
+> Author: Nariman Ten, group SE-261M
 
 ## 1.1 System context
 

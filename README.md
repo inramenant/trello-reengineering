@@ -4,6 +4,8 @@ A Kanban board app (boards → columns → tasks, drag-and-drop). It was reverse
 modernised from a legacy Create React App project as the final project for
 **SFT7303: Software Development Management and Reengineering**.
 
+Author: **Nariman Ten**, group **SE-261M**.
+
 | | Legacy (`v0.1.0-legacy`) | Now (`v0.4.0`) |
 |---|---|---|
 | Toolchain | Create React App 5 (deprecated), Jest | Vite 8, Vitest 5, ESLint 9 |
