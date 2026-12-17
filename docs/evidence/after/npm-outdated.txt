@@ -1,0 +1,6 @@
+Package                    Current  Wanted   Latest  Location                                Depended by
+@eslint/js                  9.39.5  9.39.5   10.0.1  node_modules/@eslint/js                 repo
+@testing-library/jest-dom    6.9.1   6.9.1    8.0.0  node_modules/@testing-library/jest-dom  repo
+eslint                      9.39.5  9.39.5  10.17.0  node_modules/eslint                     repo
+react                       18.3.1  18.3.1   19.3.1  node_modules/react                      repo
+react-dom                   18.3.1  18.3.1   19.3.1  node_modules/react-dom                  repo

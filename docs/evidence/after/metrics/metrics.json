@@ -1,0 +1,185 @@
+{
+  "label": "v0.4.0 after refactoring",
+  "measuredAt": "2026-12-17T22:30:59.432Z",
+  "srcDir": "src",
+  "size": {
+    "files": 14,
+    "loc": 710,
+    "sloc": 556
+  },
+  "complexity": {
+    "functions": 131,
+    "avgCyclomatic": 1.53,
+    "maxCyclomatic": 7,
+    "functionsOver5": 3,
+    "maxNestingDepth": 2,
+    "maxFunctionLength": 75,
+    "avgFunctionLength": 5.3
+  },
+  "duplication": {
+    "clones": 0,
+    "duplicatedLines": 0,
+    "percentage": 0
+  },
+  "smells": {
+    "columnRebuildSites": 3
+  },
+  "perFile": [
+    {
+      "file": "App.jsx",
+      "loc": 15,
+      "sloc": 11,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "components/Board.jsx",
+      "loc": 55,
+      "sloc": 47,
+      "columnRebuildSites": 1
+    },
+    {
+      "file": "components/BoardList.jsx",
+      "loc": 79,
+      "sloc": 71,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "components/Column.jsx",
+      "loc": 90,
+      "sloc": 81,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "components/Task.jsx",
+      "loc": 48,
+      "sloc": 42,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "components/TaskCard.jsx",
+      "loc": 57,
+      "sloc": 52,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "components/dndAdapter.js",
+      "loc": 6,
+      "sloc": 4,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "context/AppContext.jsx",
+      "loc": 22,
+      "sloc": 15,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "context/boardContext.js",
+      "loc": 11,
+      "sloc": 7,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "domain/actions.js",
+      "loc": 28,
+      "sloc": 20,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "domain/boardReducer.js",
+      "loc": 138,
+      "sloc": 93,
+      "columnRebuildSites": 2
+    },
+    {
+      "file": "domain/ids.js",
+      "loc": 9,
+      "sloc": 1,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "infrastructure/storage.js",
+      "loc": 138,
+      "sloc": 100,
+      "columnRebuildSites": 0
+    },
+    {
+      "file": "main.jsx",
+      "loc": 14,
+      "sloc": 12,
+      "columnRebuildSites": 0
+    }
+  ],
+  "topFunctions": [
+    {
+      "file": "components/Task.jsx",
+      "line": 5,
+      "name": "Arrow function",
+      "complexity": 7,
+      "length": 39
+    },
+    {
+      "file": "domain/boardReducer.js",
+      "line": 60,
+      "name": "Arrow function",
+      "complexity": 6,
+      "length": 16
+    },
+    {
+      "file": "infrastructure/storage.js",
+      "line": 78,
+      "name": "Function 'loadState'",
+      "complexity": 6,
+      "length": 17
+    },
+    {
+      "file": "infrastructure/storage.js",
+      "line": 99,
+      "name": "Function 'parseStored'",
+      "complexity": 5,
+      "length": 12
+    },
+    {
+      "file": "infrastructure/storage.js",
+      "line": 130,
+      "name": "Function 'defaultStorage'",
+      "complexity": 5,
+      "length": 8
+    },
+    {
+      "file": "domain/boardReducer.js",
+      "line": 131,
+      "name": "Function 'boardReducer'",
+      "complexity": 4,
+      "length": 4
+    },
+    {
+      "file": "infrastructure/storage.js",
+      "line": 43,
+      "name": "Arrow function",
+      "complexity": 4,
+      "length": 5
+    },
+    {
+      "file": "components/TaskCard.jsx",
+      "line": 6,
+      "name": "Arrow function",
+      "complexity": 3,
+      "length": 47
+    },
+    {
+      "file": "domain/boardReducer.js",
+      "line": 72,
+      "name": "Arrow function",
+      "complexity": 3,
+      "length": 5
+    },
+    {
+      "file": "domain/boardReducer.js",
+      "line": 98,
+      "name": "Arrow function",
+      "complexity": 3,
+      "length": 6
+    }
+  ]
+}

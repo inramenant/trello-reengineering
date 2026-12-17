@@ -1,9 +1,9 @@
 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
 
-added 346 packages, and audited 347 packages in 49s
+added 356 packages, and audited 357 packages in 15s
 
 found 0 vulnerabilities
 
-real	0m49.908s
-user	0m0.030s
-sys	0m0.090s
+real	0m14.977s
+user	0m0.045s
+sys	0m0.122s

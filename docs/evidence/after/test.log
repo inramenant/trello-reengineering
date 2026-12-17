@@ -1,0 +1,123 @@
+
+ RUN  v5.1.2 C:/Users/inramenant/Desktop/IITU/trello_reeng/repo
+      Coverage enabled with v8
+
+ ✓ src/infrastructure/storage.test.js > saveState / loadState round trip > writes a versioned envelope and reads it back 6ms
+ ✓ src/infrastructure/storage.test.js > saveState / loadState round trip > empty storage yields the initial state 1ms
+ ✓ src/infrastructure/storage.test.js > saveState / loadState round trip > an active board id that no longer exists is dropped 0ms
+ ✓ src/infrastructure/storage.test.js > migration > v0 (legacy, no envelope, numeric ids) is migrated to the current schema 1ms
+ ✓ src/infrastructure/storage.test.js > migration > a missing migration step is reported 1ms
+ ✓ src/infrastructure/storage.test.js > failure handling > corrupt JSON is backed up and the app starts empty 1ms
+ ✓ src/infrastructure/storage.test.js > failure handling > structurally invalid data is backed up too 0ms
+ ✓ src/infrastructure/storage.test.js > failure handling > data from a newer app version is left untouched (rollback safety) 0ms
+ ✓ src/infrastructure/storage.test.js > failure handling > unreadable storage (privacy mode) disables persistence 0ms
+ ✓ src/infrastructure/storage.test.js > failure handling > a failing write (quota exceeded) is reported, not thrown 0ms
+ ✓ src/domain/boardReducer.test.js > isValidName > %p -> %p 3ms
+ ✓ src/domain/boardReducer.test.js > isValidName > %p -> %p 1ms
+ ✓ src/domain/boardReducer.test.js > isValidName > %p -> %p 0ms
+ ✓ src/domain/boardReducer.test.js > isValidName > %p -> %p 0ms
+ ✓ src/domain/boardReducer.test.js > isValidName > %p -> %p 0ms
+ ✓ src/domain/boardReducer.test.js > isValidName > %p -> %p 0ms
+ ✓ src/domain/boardReducer.test.js > boards > add, rename, delete 1ms
+ ✓ src/domain/boardReducer.test.js > boards > blank names are rejected 0ms
+ ✓ src/domain/boardReducer.test.js > boards > open / close and active-board selector 1ms
+ ✓ src/domain/boardReducer.test.js > boards > selector returns null when the active board no longer exists 0ms
+ ✓ src/domain/boardReducer.test.js > columns > add in order, rename, delete 1ms
+ ✓ src/domain/boardReducer.test.js > columns > blank column names are rejected 0ms
+ ✓ src/domain/boardReducer.test.js > columns > only the targeted board is changed 1ms
+ ✓ src/domain/boardReducer.test.js > tasks > add appends a new incomplete task 0ms
+ ✓ src/domain/boardReducer.test.js > tasks > blank titles are rejected 0ms
+ ✓ src/domain/boardReducer.test.js > tasks > update merges changes, toggle flips completion, delete removes 1ms
+ ✓ src/domain/boardReducer.test.js > tasks > state is never mutated 0ms
+ ✓ src/domain/boardReducer.test.js > moving tasks > reorder within a column 0ms
+ ✓ src/domain/boardReducer.test.js > moving tasks > move across columns at the drop index 0ms
+ ✓ src/domain/boardReducer.test.js > moving tasks > no destination leaves state unchanged 0ms
+ ✓ src/domain/boardReducer.test.js > moving tasks > unknown column leaves state unchanged 0ms
+ ✓ src/domain/boardReducer.test.js > moving tasks > out-of-range source index is ignored 0ms
+ ✓ src/domain/boardReducer.test.js > unknown actions return the same state 0ms
+ ✓ src/domain/boardReducer.test.js > name normalisation (fix for LEGACY-BUG 4) > added names and titles are trimmed 0ms
+ ✓ src/domain/boardReducer.test.js > name normalisation (fix for LEGACY-BUG 4) > blank board rename is rejected 0ms
+ ✓ src/domain/boardReducer.test.js > name normalisation (fix for LEGACY-BUG 4) > blank column rename is rejected 0ms
+ ✓ src/domain/boardReducer.test.js > name normalisation (fix for LEGACY-BUG 4) > blank task title rename is rejected 0ms
+ ✓ src/domain/boardReducer.test.js > name normalisation (fix for LEGACY-BUG 4) > renames are trimmed 0ms
+ ✓ src/domain/boardReducer.test.js > name normalisation (fix for LEGACY-BUG 4) > description-only updates do not touch the title 0ms
+ ✓ src/domain/ids.test.js > ids are unique UUID strings even when created in the same millisecond 15ms
+Error: useBoards must be used inside <AppProvider>
+    at useBoards (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/boardContext.js:8:19)
+    at Probe (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/AppContext.test.jsx:7:45)
+    at renderWithHooks (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:20103:13)
+    at beginWork (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\generated\idl\EventListener.js:26:30)
+    at innerInvokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:402:16)
+    at invokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:347:3)
+    at HTMLUnknownElementImpl._dispatch (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:296:9)
+Error: useBoards must be used inside <AppProvider>
+    at useBoards (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/boardContext.js:8:19)
+    at Probe (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/AppContext.test.jsx:7:45)
+    at renderWithHooks (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:20103:13)
+    at beginWork (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\generated\idl\EventListener.js:26:30)
+    at innerInvokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:402:16)
+    at invokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:347:3)
+    at HTMLUnknownElementImpl._dispatch (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:296:9)
+ ✓ src/context/AppContext.test.jsx > useBoards outside the provider fails fast with a clear message 22ms
+ ✓ src/context/AppContext.test.jsx > state changes are saved to the given storage 22ms
+ ✓ src/context/AppContext.test.jsx > newer-version data is never overwritten by this build 4ms
+ ✓ src/context/AppContext.test.jsx > persistence can be disabled with storage={null} 2ms
+ ✓ src/__tests__/accessibility.test.jsx > every control on the board list has a meaningful accessible name 64ms
+ ✓ src/__tests__/accessibility.test.jsx > every control on the board view has a meaningful accessible name 40ms
+ ✓ src/__tests__/characterization.test.jsx > board list > starts empty and adds a board 178ms
+ ✓ src/__tests__/accessibility.test.jsx > a board can be opened with the keyboard only 127ms
+ ✓ src/__tests__/accessibility.test.jsx > completion toggle exposes its state to assistive technology 73ms
+ ✓ src/__tests__/accessibility.test.jsx > icon buttons are reachable by role and name 21ms
+ ✓ src/__tests__/characterization.test.jsx > board list > ignores blank board names 115ms
+ ✓ src/__tests__/characterization.test.jsx > board list > deletes a board after confirmation 189ms
+ ✓ src/__tests__/characterization.test.jsx > board list > clicking a board's edit button edits in place without opening it 228ms
+ ✓ src/__tests__/characterization.test.jsx > board list > renames a board (unreachable in the legacy version) 493ms
+ ✓ src/__tests__/characterization.test.jsx > board list > cancelling a board delete keeps the board and stays on the list 187ms
+ ✓ src/__tests__/characterization.test.jsx > board list > boards, columns and tasks survive a reload 729ms
+ ✓ src/__tests__/characterization.test.jsx > board and columns > opens a board and returns to the list 271ms
+ ✓ src/__tests__/characterization.test.jsx > board and columns > adds columns in order and ignores blank names 655ms
+ ✓ src/__tests__/characterization.test.jsx > board and columns > a rejected blank name clears the input and names are trimmed 515ms
+ ✓ src/__tests__/characterization.test.jsx > board and columns > renaming a column to a blank name keeps the old name 1016ms
+ ✓ src/__tests__/characterization.test.jsx > board and columns > renames a column 1017ms
+ ✓ src/__tests__/characterization.test.jsx > board and columns > deletes a column together with its tasks after confirmation 848ms
+ ✓ src/__tests__/characterization.test.jsx > board and columns > board content survives navigating back to the list and in again 846ms
+ ✓ src/__tests__/characterization.test.jsx > tasks > adds tasks to the end of a column and ignores blank titles 905ms
+ ✓ src/__tests__/characterization.test.jsx > tasks > renames a task 894ms
+ ✓ src/__tests__/characterization.test.jsx > tasks > deletes a task without confirmation 778ms
+ ✓ src/__tests__/characterization.test.jsx > tasks > toggles completion 811ms
+ ✓ src/__tests__/characterization.test.jsx > tasks > adds a description to a task 1034ms
+ ✓ src/__tests__/characterization.test.jsx > tasks > tasks created in the same millisecond stay independent 1100ms
+ ✓ src/__tests__/characterization.test.jsx > drag and drop (onDragEnd) > reorders inside a column 779ms
+ ✓ src/__tests__/characterization.test.jsx > drag and drop (onDragEnd) > moves a task to another column at the drop index 814ms
+ ✓ src/__tests__/characterization.test.jsx > drag and drop (onDragEnd) > dropping outside any column changes nothing 799ms
+
+ Test Files  6 passed (6)
+      Tests  72 passed (72)
+   Start at  03:31:13
+   Duration  16.40s (tests 75%, environment 18%, setup 3%, import 2%, worker 1%)
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   99.28 |    93.22 |     100 |   99.55 |                   
+ src/components    |     100 |    96.15 |     100 |     100 |                   
+  Column.jsx       |     100 |       75 |     100 |     100 | 19                
+ src/domain        |     100 |     97.5 |     100 |     100 |                   
+  boardReducer.js  |     100 |    97.43 |     100 |     100 | 99                
+ ...infrastructure |   96.87 |    86.66 |     100 |   98.14 |                   
+  storage.js       |   96.87 |    86.66 |     100 |   98.14 | 135               
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 99.28% ( 279/281 )
+Branches     : 93.22% ( 110/118 )
+Functions    : 100% ( 131/131 )
+Lines        : 99.55% ( 224/225 )
+================================================================================

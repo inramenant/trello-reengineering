@@ -1,70 +1,77 @@
-# Getting Started with Create React App
+# Trello Boards: reengineered
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A Kanban board app (boards → columns → tasks, drag-and-drop). It was reverse-engineered and
+modernised from a legacy Create React App project as the final project for
+**SFT7303: Software Development Management and Reengineering**.
 
-## Available Scripts
+| | Legacy (`v0.1.0-legacy`) | Now (`v0.4.0`) |
+|---|---|---|
+| Toolchain | Create React App 5 (deprecated), Jest | Vite 8, Vitest 5, ESLint 9 |
+| Drag-and-drop | react-beautiful-dnd (archived) | @hello-pangea/dnd |
+| State | Hand-written nested updates in 3 components | One pure reducer (`src/domain`) |
+| Persistence | None | Schema-versioned localStorage with migration and recovery |
+| Tests / coverage | 1 failing / 0% | 72 passing / 99% statements |
+| `npm audit` | 98 vulnerabilities | 0 |
 
-In the project directory, you can run:
+Full numbers: [docs/evidence/comparison.md](docs/evidence/comparison.md).
 
-### `npm start`
+## Requirements
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Node.js **22.12 or newer** (tested with 26.15.1) and npm
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Run
 
-### `npm test`
+```bash
+npm ci          # install exact locked dependencies
+npm run dev     # http://localhost:3000
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Verify (the same checks the pipeline runs)
 
-### `npm run build`
+```bash
+npm run lint       # ESLint: complexity, nesting, React hooks, jsx-a11y; zero warnings allowed
+npm test           # 72 unit, characterization and accessibility tests
+npm run coverage   # tests plus coverage gate (90% stmts / 85% branches)
+npm run build      # production build to dist/
+npm run verify     # all of the above
+npm run metrics    # static metrics -> docs/evidence/after/metrics/
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Run the metrics tool once with `cd tools/metrics && npm ci`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Configuration
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Variable | Effect |
+|---|---|
+| `VITE_PERSISTENCE=off` | Build without persistence (in-memory only); a rollback lever, see [docs/rollback-plan.md](docs/rollback-plan.md) |
 
-### `npm run eject`
+## Project layout
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+src/
+  domain/          pure business logic: boardReducer, action creators, ids (no React)
+  infrastructure/  storage.js: versioned persistence, migrations, recovery
+  context/         AppProvider (useReducer + persistence) and useBoards() hook
+  components/      presentational React components + DnD adapter
+  __tests__/       characterization (golden-master) and accessibility tests
+tools/metrics/     pinned, standalone static-metrics tool used for before/after
+docs/              evidence, rollback plan, project documentation
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Release history
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+| Tag | Content |
+|---|---|
+| `v0.1.0-legacy` | Original code, unmodified (baseline) |
+| `v0.1.1-safety-net` | Characterization test suite (21 tests) on the unmodified code |
+| `v0.2.0` | Domain reducer extraction; CRA → Vite/Vitest; @hello-pangea/dnd |
+| `v0.3.0` | Versioned persistence with migration, backup and read-only safety mode |
+| `v0.4.0` | Six legacy defects fixed; accessibility |
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Acknowledgements
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- The original application is the `trello_project` codebase supplied for this course.
+- Libraries: React, Vite, Vitest, Testing Library, @hello-pangea/dnd, ESLint, jscpd.
+- AI assistance: parts of the refactoring, tests and documentation were drafted with
+  Claude (Anthropic) under the author's direction. Every change was reviewed and verified
+  by the author and is explained in the commit history.

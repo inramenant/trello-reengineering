@@ -1,6 +1,6 @@
 # Static metrics — v0.1.0-legacy baseline
 
-Measured 2026-12-17T22:12:21.415Z on `src/` (tests excluded) with tools/metrics (ESLint 9.39.1, jscpd 4.0.5).
+Measured 2026-12-17T22:30:58.728Z on `src/` (tests excluded) with tools/metrics (ESLint 9.39.1, jscpd 4.0.5).
 
 | Metric | Value |
 |---|---|

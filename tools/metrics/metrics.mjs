@@ -41,7 +41,7 @@ const walk = (d) =>
   });
 const files = walk(srcDir).sort();
 
-const linter = new Linter();
+const linter = new Linter({ cwd: srcDir });
 const config = {
   files: ['**/*.js', '**/*.jsx', '**/*.mjs'],
   languageOptions: {
