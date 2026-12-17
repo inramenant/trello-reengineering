@@ -1,0 +1,32 @@
+<section id="objectives">
+<div class="head"><p class="eyebrow">1 · Objectives</p><h2>Seven objectives, twelve measurable criteria</h2></div>
+<div class="split left-narrow">
+<div class="col">
+<h3>Objectives</h3>
+<ol>
+<li>A safety net of tests before any change</li>
+<li>One place for business logic, no duplication</li>
+<li>A modern toolchain without vulnerable dependencies</li>
+<li>Durable data with migration and recovery</li>
+<li>All known defects and accessibility gaps fixed</li>
+<li>Branches, releases, CI/CD and a container</li>
+<li>Documented, evidence-based decisions</li>
+</ol>
+</div>
+<div class="col">
+<h3>Selected success criteria</h3>
+<table class="data">
+<tr><th>Criterion</th><th>Baseline</th><th>Target</th></tr>
+<tr><td>Critical and high vulnerabilities</td><td>40</td><td>0</td></tr>
+<tr><td>Statement coverage</td><td>0%</td><td>≥ 90%</td></tr>
+<tr><td>Code duplication</td><td>3.32%</td><td>0%</td></tr>
+<tr><td>Known functional defects</td><td>6</td><td>0</td></tr>
+<tr><td>Data survives a reload</td><td>no</td><td>yes, versioned</td></tr>
+<tr><td>CI green on every merge</td><td>no CI</td><td>green</td></tr>
+<tr><td>Rollback without data loss</td><td>not possible</td><td>≤ 10 min, rehearsed</td></tr>
+</table>
+<p class="small muted">Targets were fixed before implementation. All twelve are in the report, section 1.6.</p>
+</div>
+</div>
+<aside>From these problems I derived seven objectives, and for each objective measurable success criteria, twelve in total. They were fixed before implementation, with a baseline value, so that the result can be checked rather than claimed. For example: zero critical or high vulnerabilities, at least ninety percent statement coverage, zero duplication, zero known defects, data that survives a reload, a green pipeline, and a rollback in under ten minutes without data loss. I will come back to this table at the end.</aside>
+</section>

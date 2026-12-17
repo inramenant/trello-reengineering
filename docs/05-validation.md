@@ -1,6 +1,6 @@
 # 5. Validation, quality and security
 
-Status of the success criteria defined in [01 §1.6](01-problem-definition.md#16-measurable-success-criteria).
+Status of the success criteria defined in [section 1.6](01-problem-definition.md#16-measurable-success-criteria).
 Measured on `v0.4.0` unless stated otherwise. Evidence: [`evidence/comparison.md`](evidence/comparison.md).
 
 | ID | Criterion | Baseline | Target | Achieved | Status | Evidence |

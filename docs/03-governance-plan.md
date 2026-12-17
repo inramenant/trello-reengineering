@@ -100,13 +100,13 @@ Size is in story points (Fibonacci).
 | PB-20 | E7 | Rollback rehearsal recorded (v0.5 → v0.4 → v0.2 → v0.5, data intact) | Must | 2 | Done · 2026-12-18 |
 | PB-21 | E7 | End-to-end DnD test (Playwright) replaces the manual check | Could | 3 | To do |
 | PB-22 | E8 Docs | Problem, analysis, governance, strategy, ADRs | Must | 5 | Done |
-| PB-23 | E8 | Technical report (PDF) | Must | 5 | To do |
-| PB-24 | E8 | Slides (10–15) and demo script | Must | 3 | To do |
+| PB-23 | E8 | Technical report (PDF) | Must | 5 | Done · 2026-12-18 |
+| PB-24 | E8 | Slides (10–15) and demo script | Must | 3 | Done · 2026-12-18 |
 | PB-25 | n/a | Enter key submits new board/column/task | Could | 1 | Backlog |
 | PB-27 | E4 | Visible banner when storage is read-only, unavailable or recovered (rehearsal finding F1, CR-06) | Should | 2 | To do |
 | PB-26 | n/a | i18n (TD14) · TypeScript (TD16) · React 19 (CR-03) · backend sync | Won't (this release) | n/a | Roadmap |
 
-**Totals:** 71 SP committed (PB-01…PB-24 and PB-27): 55 SP done, 16 SP remaining (PB-18 image build, PB-21, PB-23, PB-24, PB-27).
+**Totals:** 71 SP committed (PB-01…PB-24 and PB-27): 63 SP done, 8 SP remaining (PB-18 image build, PB-21, PB-27).
 
 ## 3.4 Effort estimation
 
@@ -126,9 +126,9 @@ They are the planning baseline for sizing the project. `E = (O + 4M + P) / 6`, `
 | E8 Documentation, report, slides | 20 | 30 | 45 | 30.8 | 4.2 |
 | **Total** | 65 | 108 | 187 | **114.0** | **7.3** |
 
-Project σ = √Σσ² ≈ 7.3 h. A ~95% confidence range is 114 ± 2σ, which is **about 100–128 hours**.
+Project σ = √Σσ² ≈ 7.3 h. An approximately 95% confidence range is 114 ± 2σ, which is **about 100–128 hours**.
 With roughly 20 h per week available, the plan needs **6 weeks**. A 10% management reserve
-(~11 h) is held for risks R6–R8.
+(about 11 h) is held for risks R6–R8.
 
 **Estimate vs actual.** Implementation epics E1–E6 (estimated 60 h) were carried out with an
 AI coding assistant under the author's direction. The Git timestamps show the implementation
@@ -149,20 +149,21 @@ gantt
   title Trello reengineering: phases and milestones
   dateFormat YYYY-MM-DD
   axisFormat %d %b
+  tickInterval 1day
   section Analysis (G1)
   Inventory, baseline, architecture recovery :done, a1, 2026-12-18, 1d
   Characterization tests (v0.1.1)            :done, a2, 2026-12-18, 1d
   section Strategy (G2)
-  Alternatives, ADRs, governance plan        :active, s1, 2026-12-18, 2d
+  Alternatives, ADRs, governance plan        :done, s1, 2026-12-18, 1d
   section Implementation (G3)
   Domain refactor + toolchain (v0.2.0)       :done, i1, 2026-12-18, 1d
   Persistence (v0.3.0)                       :done, i2, 2026-12-18, 1d
   Defects + accessibility (v0.4.0)           :done, i3, 2026-12-18, 1d
   section Quality and DevOps
-  CI pipeline, Docker, release workflow      :q1, 2026-12-20, 2d
-  Validation + rollback rehearsal            :q2, after q1, 1d
+  CI pipeline, Docker, release workflow      :done, q1, 2026-12-18, 1d
+  Validation + rollback rehearsal            :done, q2, 2026-12-18, 1d
   section Documentation and defense (G4)
-  Technical report                           :d1, after q2, 4d
+  Technical report                           :active, d1, 2026-12-18, 2d
   Slides + demo script                       :d2, after d1, 2d
   Defense rehearsal                          :d3, after d2, 1d
 ```
@@ -175,7 +176,7 @@ gantt
 | M4 Modern toolchain | G3 | Vite/Vitest, 0 vulnerabilities, tests green | tag `v0.2.0` |
 | M5 Persistence | G3 | Reload keeps data; migration tested | tag `v0.3.0` |
 | M6 Defect-free | G3 | All `LEGACY-BUG` tests flipped | tag `v0.4.0` |
-| M7 Delivery pipeline | G4 | CI green on `main`; image built; rollback rehearsed | CI run links, `docs/05` |
+| M7 Delivery pipeline | G4 | CI green on `main`; image built; rollback rehearsed | `docs/evidence/ci`, `docs/evidence/rollback` (image build pending Docker) |
 | M8 Defense | G4 | Report, slides, demo submitted | PDF, slides |
 
 ## 3.6 Responsibilities (RACI)
@@ -276,6 +277,16 @@ gitGraph
   commit id: "feat(a11y)"
   checkout main
   merge fix/legacy-bugs tag: "v0.4.0"
+  branch docs/project-documentation
+  commit id: "docs + evidence"
+  checkout main
+  merge docs/project-documentation
+  branch feat/delivery-pipeline
+  commit id: "ci: workflows, container"
+  commit id: "ci: release script"
+  checkout main
+  merge feat/delivery-pipeline
+  commit id: "chore(release)" tag: "v0.5.0"
 ```
 
 **Definition of Done** (an increment is merged only when all of these hold)

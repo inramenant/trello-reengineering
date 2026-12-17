@@ -26,6 +26,11 @@ Full numbers: [docs/evidence/comparison.md](docs/evidence/comparison.md).
 | [3. Governance plan](docs/03-governance-plan.md) | Life-cycle choice, scope/WBS, backlog, PERT estimates, schedule, RACI, risks, change control, communication, Definition of Done |
 | [4. Modernization strategy](docs/04-modernization-strategy.md) | Alternatives and decision matrix, technical decisions, target architecture, data migration, roadmap |
 | [5. Validation](docs/05-validation.md) | Success criteria vs results, quality and security checks |
+| [6. Implementation](docs/06-implementation.md) | Increments, before/after code, Git workflow, testing, CI/CD, release, AI-assistance statement |
+| [7. Conclusions](docs/07-conclusions.md) | Conclusions, limitations, recommendations, lessons learned, references |
+| [**Technical report (PDF)**](docs/report/technical-report.pdf) | All chapters as one numbered report; rebuild with `tools/report` (see its README) |
+| [Slides source](docs/presentation/project/deck.json) | The 15-slide defense deck (index, styles, one HTML file per slide with speaker notes) |
+| [Defense notes](docs/defense-notes.md) | Timing plan, demo script, likely questions and answers |
 | [Architecture decision records](docs/adr/README.md) | ADR-0001 to ADR-0006 |
 | [Rollback plan](docs/rollback-plan.md) | Release units, persistence safety, procedures |
 | [Evidence](docs/evidence/comparison.md) | Baseline and after logs, metrics, before/after comparison |

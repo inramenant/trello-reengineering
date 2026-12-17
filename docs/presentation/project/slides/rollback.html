@@ -1,0 +1,19 @@
+<section id="rollback">
+<div class="head"><p class="eyebrow">6 · Migration and rollback</p><h2>Rollback rehearsed: 6 seconds, no data lost</h2></div>
+<div class="split left-wide">
+<table class="data">
+<tr><th>Scenario</th><th>Observed</th><th>Result</th></tr>
+<tr><td>Roll back v0.5.0 → v0.4.0</td><td>Boards and tasks intact</td><td>Passed</td></tr>
+<tr><td>Roll back to v0.2.0, before persistence</td><td>Empty screen; stored data untouched</td><td>Passed</td></tr>
+<tr><td>Roll forward to v0.5.0</td><td>All data back, byte for byte</td><td>Passed</td></tr>
+<tr><td>Data saved by a newer schema</td><td>Read-only mode; never overwritten</td><td>Passed</td></tr>
+<tr><td>Tampered release archive</td><td>Deploy refused, site unchanged</td><td>Passed</td></tr>
+</table>
+<div class="callout">
+<p class="stat">6 s</p>
+<p>from incident to a verified rollback, against a target of 10 minutes</p>
+<p><b>Finding F1:</b> in read-only mode the app does not warn that edits will not be saved. Logged as change request CR-06.</p>
+</div>
+</div>
+<aside>A rollback plan only counts if it is rehearsed. I deployed each release artifact to the same local origin, so the browser kept its stored data between deploys, as it would for real users. I rolled back from 0.5 to 0.4, then to 0.2, a build from before persistence, and forward again: no data was lost in any step, and a verified rollback took six seconds. I also simulated data from a future schema, which this version correctly refused to overwrite, and a tampered archive, which the deploy refused. The rehearsal also found a gap: read-only mode is silent, so I raised a change request.</aside>
+</section>

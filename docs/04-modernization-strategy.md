@@ -80,7 +80,7 @@ the browser or the other layers.
 ```mermaid
 flowchart TB
   subgraph UI["Presentation: src/components"]
-    BoardList; Board; Column; TaskCard; Task; DnDAdapter["dndAdapter.js"]
+    Comps["BoardList · Board · Column<br/>TaskCard · Task"]; DnDAdapter["dndAdapter.js"]
   end
   subgraph APP["Application: src/context"]
     Provider["AppProvider (useReducer + save effect)"]; Hook["useBoards() hook"]
@@ -93,9 +93,9 @@ flowchart TB
   end
   LS[("localStorage")]
   DND[["@hello-pangea/dnd"]]
-  UI --> Hook
-  Board --> DnDAdapter --> DND
-  Column --> DND
+  Comps --> Hook
+  Comps --> DnDAdapter --> DND
+  Comps --> DND
   Hook --> Provider
   Provider --> Reducer
   Provider --> Actions
@@ -109,7 +109,7 @@ flowchart TB
 ### Module dependency graph after reengineering (recovered from imports, `v0.4.0`)
 
 ```mermaid
-flowchart TD
+flowchart LR
   main["main.jsx"] --> App["App.jsx"]
   main --> Prov["context/AppContext.jsx"]
   App --> Hook["context/boardContext.js"]
@@ -182,23 +182,18 @@ next modernization is incremental too.
 
 ## 4.5 Implementation roadmap
 
-```mermaid
-timeline
-  title Modernization roadmap
-  section Done
-    Phase 0 Baseline : import legacy unmodified : metrics, audit, logs : v0.1.0-legacy
-    Phase 1 Safety net : 21 characterization tests : v0.1.1
-    Phase 2 Restructure + replatform : pure reducer, actions : Vite, Vitest, hello-pangea : v0.2.0
-    Phase 3 Data layer : versioned localStorage : migration, backup, kill switch : v0.3.0
-    Phase 4 Quality : 6 defects fixed : accessibility : v0.4.0
-  section Next (this project)
-    Phase 5 Delivery : GitHub Actions CI : Docker + nginx : release workflow : rollback rehearsal
-    Phase 6 Verification : Playwright e2e for drag-and-drop
-  section Future (roadmap, out of scope)
-    Phase 7 Type safety : TypeScript, starting with domain + storage
-    Phase 8 Platform : React 19 : ESLint 10 when plugins support it
-    Phase 9 Product : i18n : export/import : optional sync backend behind storage interface
-```
+| Phase | Content | Release | Status |
+|---|---|---|---|
+| 0 Baseline | Legacy imported unmodified; metrics, audit, logs | `v0.1.0-legacy` | ✅ Done |
+| 1 Safety net | 21 characterization tests | `v0.1.1-safety-net` | ✅ Done |
+| 2 Restructure and replatform | Pure reducer and actions; Vite, Vitest, @hello-pangea/dnd | `v0.2.0` | ✅ Done |
+| 3 Data layer | Versioned localStorage; migration, backup, kill switch | `v0.3.0` | ✅ Done |
+| 4 Quality | 6 defects fixed; accessibility | `v0.4.0` | ✅ Done |
+| 5 Delivery | CI and release workflows; container definition; rollback rehearsal | `v0.5.0` | ✅ Done |
+| 6 Verification | Publish repository, run GitHub CI, build image; Playwright e2e; read-only banner (PB-27) | v0.6.0 | Next |
+| 7 Type safety | TypeScript, starting with domain and storage | later | Roadmap |
+| 8 Platform | React 19; ESLint 10 when plugins support it | later | Roadmap |
+| 9 Product | i18n; export and import; optional sync backend behind the storage interface | later | Roadmap |
 
 Every phase ends in a tagged, releasable version, so the roadmap can stop after any phase
 and still leave a better system than before.

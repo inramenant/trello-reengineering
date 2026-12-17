@@ -16,15 +16,14 @@ calls. It was bootstrapped with Create React App (CRA). Its dependency versions 
 Tailwind 4.1.4, Testing Library 16.3) place its creation around April 2025.
 
 ```mermaid
-C4Context
-  title System context (legacy and target, unchanged scope)
-  Person(user, "Board user", "Plans personal or small-team work")
-  System(app, "Trello Boards SPA", "React single-page app, runs in the browser")
-  System_Ext(browser, "Web browser", "Hosts the app; localStorage (target only)")
-  System_Ext(host, "Static web host", "Serves the built files (nginx / any CDN)")
-  Rel(user, app, "Creates boards, columns, tasks; drags cards")
-  Rel(app, browser, "Runs in; persists state to (target)")
-  Rel(host, app, "Delivers HTML/JS/CSS")
+flowchart LR
+  user(["Board user<br/>plans personal or small-team work"])
+  app["Trello Boards SPA<br/>React single-page app"]
+  browser["Web browser<br/>runs the app; localStorage (target only)"]
+  host["Static web host<br/>nginx / any CDN"]
+  user -- "creates boards, columns, tasks;<br/>drags cards" --> app
+  host -- "delivers HTML / JS / CSS" --> app
+  app -- "runs in; persists state to<br/>(target only)" --> browser
 ```
 
 ## 1.2 Stakeholders
