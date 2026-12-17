@@ -15,7 +15,10 @@
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
     "metrics": "node tools/metrics/metrics.mjs src docs/evidence/after/metrics \"after refactoring\"",
-    "verify": "npm run lint && npm run coverage && npm run build"
+    "verify": "npm run lint && npm run coverage && npm run build",
+    "ci:local": "node scripts/ci-local.mjs",
+    "serve:dist": "node scripts/serve-static.mjs dist 8080",
+    "release:local": "node scripts/release-local.mjs"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^18.0.1",

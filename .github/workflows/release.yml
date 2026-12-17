@@ -1,0 +1,46 @@
+# Release: triggered by pushing an annotated tag vX.Y.Z.
+# Local equivalent: `npm run release:local` (scripts/release-local.mjs).
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write   # create the GitHub Release
+  packages: write   # push the image to GHCR
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Quality gate
+        run: npm run verify && npm audit --audit-level=high
+      - name: Package artifact
+        run: |
+          NAME=trello-boards-${GITHUB_REF_NAME}
+          tar -czf $NAME.tar.gz -C dist .
+          sha256sum $NAME.tar.gz > $NAME.tar.gz.sha256
+      - name: Release notes from commits since previous tag
+        run: |
+          PREV=$(git describe --tags --abbrev=0 ${GITHUB_REF_NAME}^ 2>/dev/null || true)
+          git log --pretty='- %s (%h)' ${PREV:+$PREV..}${GITHUB_REF_NAME} --no-merges > notes.md
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" trello-boards-*.tar.gz* --notes-file notes.md --title "$GITHUB_REF_NAME"
+      - name: Build and push image
+        run: |
+          IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}
+          echo "${{ github.token }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker build -t $IMAGE:${GITHUB_REF_NAME} -t $IMAGE:latest .
+          docker push $IMAGE:${GITHUB_REF_NAME}
+          docker push $IMAGE:latest
