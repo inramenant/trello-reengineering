@@ -3,6 +3,8 @@ import { useBoards } from '../context/boardContext';
 import { isValidName } from '../domain/boardReducer';
 import '../styles/BoardList.css';
 
+const stop = (e) => e.stopPropagation();
+
 const BoardList = () => {
   const { state, actions } = useBoards();
   const [newBoardName, setNewBoardName] = useState('');
@@ -40,23 +42,32 @@ const BoardList = () => {
       <ul>
         {state.boards.map((board) => (
           <div key={board.id} className="board" onClick={() => actions.openBoard(board.id)}>
+            {/* Controls stop propagation so they never also open the board (LEGACY-BUG 1/2). */}
             {editingBoardId === board.id ? (
-              <>
+              <span className="board-edit" onClick={stop}>
                 <input value={editedName} onChange={(e) => setEditedName(e.target.value)} />
                 <button onClick={() => saveEditedBoard(board.id)}>Сохранить</button>
-              </>
+              </span>
             ) : (
               <>
                 <span>{board.name}</span>
                 <button
-                  onClick={() => {
+                  onClick={(e) => {
+                    stop(e);
                     setEditingBoardId(board.id);
                     setEditedName(board.name);
                   }}
                 >
                   ✏️
                 </button>
-                <button onClick={() => deleteBoard(board.id)}>🗑️</button>
+                <button
+                  onClick={(e) => {
+                    stop(e);
+                    deleteBoard(board.id);
+                  }}
+                >
+                  🗑️
+                </button>
               </>
             )}
           </div>

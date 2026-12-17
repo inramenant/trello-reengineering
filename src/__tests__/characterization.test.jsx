@@ -96,19 +96,36 @@ describe('board list', () => {
     expect(screen.queryByText('Sprint')).not.toBeInTheDocument();
   });
 
-  test('LEGACY-BUG: clicking a board\'s edit button also opens the board (event bubbling)', async () => {
+  // FIXED (was LEGACY-BUG: clicking a board's edit button also opens the board)
+  test('clicking a board\'s edit button edits in place without opening it', async () => {
     renderApp();
     await addBoard('Sprint');
     await userEvent.click(within(boardItem('Sprint')).getByText('✏️'));
-    expect(screen.getByText('Доска: Sprint')).toBeInTheDocument();
+    expect(screen.queryByText('Доска: Sprint')).not.toBeInTheDocument();
+    expect(screen.getByDisplayValue('Sprint')).toBeInTheDocument();
   });
 
-  test('LEGACY-BUG: cancelling a board delete still opens the board', async () => {
+  test('renames a board (unreachable in the legacy version)', async () => {
+    renderApp();
+    await addBoard('Sprint');
+    await userEvent.click(within(boardItem('Sprint')).getByText('✏️'));
+    const input = screen.getByDisplayValue('Sprint');
+    await userEvent.click(input); // clicking into the field must not open the board either
+    await userEvent.clear(input);
+    await userEvent.type(input, 'Release');
+    await userEvent.click(screen.getByText('Сохранить'));
+    expect(boardItem('Release')).toBeInTheDocument();
+    expect(screen.queryByText('Доска: Release')).not.toBeInTheDocument();
+  });
+
+  // FIXED (was LEGACY-BUG: cancelling a board delete still opens the board)
+  test('cancelling a board delete keeps the board and stays on the list', async () => {
     window.confirm.mockReturnValue(false);
     renderApp();
     await addBoard('Sprint');
     await userEvent.click(within(boardItem('Sprint')).getByText('🗑️'));
-    expect(screen.getByText('Доска: Sprint')).toBeInTheDocument();
+    expect(screen.queryByText('Доска: Sprint')).not.toBeInTheDocument();
+    expect(boardItem('Sprint')).toBeInTheDocument();
   });
 
   // FIXED (was LEGACY-BUG: data is not persisted, so a reload loses every board)
