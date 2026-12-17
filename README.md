@@ -52,6 +52,20 @@ npm run metrics    # static metrics -> docs/evidence/after/metrics/
 
 Run the metrics tool once with `cd tools/metrics && npm ci`.
 
+## CI/CD and delivery
+
+| Command | What it does |
+|---|---|
+| `npm run ci:local` | Runs the same stages as `.github/workflows/ci.yml` (install, lint, coverage gate, build, bundle budget, audit, smoke test of headers and routing) and writes logs and a summary to `docs/evidence/ci/<run>/` |
+| `npm run release:local -- X.Y.Z` | From a clean `main`: version bump, full CI gate, `release/vX.Y.Z/trello-boards-vX.Y.Z.tar.gz` + SHA-256 + release notes, evidence commit, annotated tag |
+| `node scripts/build-tag.mjs <tag>` | Rebuilds the artifact of an older tag in a throwaway worktree (rollback targets) |
+| `node scripts/deploy-local.mjs <tag>` | Verifies the checksum and deploys an artifact to `.cache/site` |
+| `node scripts/serve-static.mjs <dir> [port]` | Serves a build with the same headers, caching and SPA routing as `deploy/nginx.conf` |
+| `docker build -t trello-boards . && docker run -p 8080:8080 trello-boards` | Container: multi-stage build, non-root nginx, security headers, `/healthz` |
+
+On GitHub, `.github/workflows/ci.yml` runs on every push and PR (Node 22 and 24, audit, container
+smoke test), and `.github/workflows/release.yml` publishes a GitHub Release and a GHCR image for every `vX.Y.Z` tag.
+
 ## Configuration
 
 | Variable | Effect |
@@ -80,6 +94,7 @@ docs/              evidence, rollback plan, project documentation
 | `v0.2.0` | Domain reducer extraction; CRA → Vite/Vitest; @hello-pangea/dnd |
 | `v0.3.0` | Versioned persistence with migration, backup and read-only safety mode |
 | `v0.4.0` | Six legacy defects fixed; accessibility |
+| `v0.5.0` | CI/CD workflows, container, local CI and release tooling, project documentation |
 
 ## Acknowledgements
 

@@ -94,18 +94,19 @@ Size is in story points (Fibonacci).
 | PB-14 | E5 | Unique IDs (#5) | Must | 1 | Done · v0.4.0 |
 | PB-15 | E5 | Empty column accepts drops (#6) | Must | 1 | Done · v0.4.0 |
 | PB-16 | E6 Accessibility | Every control named, board list keyboard-operable, jsx-a11y in gate (CR-01) | Should | 3 | Done · v0.4.0 |
-| PB-17 | E7 DevOps | GitHub Actions CI: lint, test + coverage gate, build, audit on every push/PR | Must | 3 | To do |
-| PB-18 | E7 | Docker image (multi-stage, nginx, security headers) | Should | 3 | To do |
-| PB-19 | E7 | Release workflow: tag → build → GitHub Release with artifact | Should | 2 | To do |
-| PB-20 | E7 | Rollback rehearsal recorded (v0.4 → v0.2 → v0.4, data intact) | Must | 2 | To do |
+| PB-17 | E7 DevOps | GitHub Actions CI: lint, test + coverage gate, build, audit on every push/PR | Must | 3 | Done (local) · v0.5.0. Workflow written; local mirror green; GitHub run pending |
+| PB-18 | E7 | Docker image (multi-stage, nginx, security headers) | Should | 3 | In progress: Dockerfile + nginx written; image build pending Docker |
+| PB-19 | E7 | Release workflow: tag → build → GitHub Release with artifact | Should | 2 | Done (local) · v0.5.0: `release-local.mjs` (tag, tar.gz, SHA-256, notes) |
+| PB-20 | E7 | Rollback rehearsal recorded (v0.5 → v0.4 → v0.2 → v0.5, data intact) | Must | 2 | Done · 2026-12-18 |
 | PB-21 | E7 | End-to-end DnD test (Playwright) replaces the manual check | Could | 3 | To do |
-| PB-22 | E8 Docs | Problem, analysis, governance, strategy, ADRs | Must | 5 | In progress |
+| PB-22 | E8 Docs | Problem, analysis, governance, strategy, ADRs | Must | 5 | Done |
 | PB-23 | E8 | Technical report (PDF) | Must | 5 | To do |
 | PB-24 | E8 | Slides (10–15) and demo script | Must | 3 | To do |
 | PB-25 | n/a | Enter key submits new board/column/task | Could | 1 | Backlog |
+| PB-27 | E4 | Visible banner when storage is read-only, unavailable or recovered (rehearsal finding F1, CR-06) | Should | 2 | To do |
 | PB-26 | n/a | i18n (TD14) · TypeScript (TD16) · React 19 (CR-03) · backend sync | Won't (this release) | n/a | Roadmap |
 
-**Totals:** 69 SP committed (PB-01…PB-24): 43 SP done, 26 SP remaining.
+**Totals:** 71 SP committed (PB-01…PB-24 and PB-27): 55 SP done, 16 SP remaining (PB-18 image build, PB-21, PB-23, PB-24, PB-27).
 
 ## 3.4 Effort estimation
 
@@ -204,14 +205,14 @@ Probability (P) and impact (I) are scored 1–5. Score = P × I: ≥ 12 is high,
 | R1 | Refactoring silently changes behaviour | 3 | 4 | 12 | **Mitigate:** characterization tests before any change; suite must stay green at every commit | a characterization test fails | Closed: suite green at every step |
 | R2 | Toolchain migration breaks build or tests | 3 | 3 | 9 | **Mitigate:** isolated branch, same tests on the new runner | failing build on branch | Occurred (mock API, lint errors); fixed on branch before merge |
 | R3 | New DnD library behaves differently | 2 | 4 | 8 | **Mitigate:** API-compatible fork; manual browser check under StrictMode | DnD check fails | Closed: reorder and cross-column moves verified |
-| R4 | Persisted data lost or corrupted by a later change or a rollback | 3 | 5 | **15** | **Mitigate:** schema versioning, migrations, backup key, read-only mode for newer data, kill switch | load status `recovered` / `newer-version` | Mitigated; rehearsal pending (PB-20) |
+| R4 | Persisted data lost or corrupted by a later change or a rollback | 3 | 5 | **15** | **Mitigate:** schema versioning, migrations, backup key, read-only mode for newer data, kill switch | load status `recovered` / `newer-version` | Closed: rehearsal passed, 5 scenarios, 0 data loss |
 | R5 | Ecosystem incompatibility (ESLint 10 vs `eslint-plugin-react`) | 3 | 2 | 6 | **Accept:** stay on ESLint 9 (ADR-0006) | npm peer-dependency error | Occurred; accepted |
 | R6 | Real drag-and-drop cannot be tested in jsdom | 5 | 3 | **15** | **Mitigate:** DnD adapter unit-tested; manual checklist; Playwright e2e (PB-21) | n/a | Occurred; manual evidence recorded |
 | R7 | Scope creep (TypeScript, React 19, backend) | 4 | 3 | **12** | **Avoid:** explicit out-of-scope list; change control | new CR raised | Controlled: CR-03 to CR-05 deferred |
 | R8 | Schedule overrun (part-time, single person) | 3 | 4 | **12** | **Mitigate:** Must items first; 10% reserve; WIP = 1 | remaining SP not falling | On track |
 | R9 | Author cannot explain AI-assisted code at the defense | 3 | 5 | **15** | **Mitigate:** small, explained commits; author reviews every diff; ADRs; Q&A rehearsal | cannot explain a commit | Open: monitored until the defense |
 | R10 | Browser storage unavailable (privacy mode, quota) | 2 | 3 | 6 | **Mitigate:** graceful in-memory fallback, tested | load status `unavailable` | Closed |
-| R11 | Vulnerable dependencies reintroduced | 3 | 3 | 9 | **Mitigate:** `npm audit` in CI fails on high/critical | audit job red | Open until PB-17 |
+| R11 | Vulnerable dependencies reintroduced | 3 | 3 | 9 | **Mitigate:** `npm audit` in CI fails on high/critical | audit job red | Mitigated: audit stage in the pipeline |
 | R12 | Legacy intent unknown (no Git history) | 5 | 2 | 10 | **Accept + mitigate:** treat current behaviour as the specification; every intended change is a documented `LEGACY-BUG` flip | n/a | Occurred; handled |
 
 ## 3.8 Change control
@@ -233,6 +234,7 @@ The process is lightweight and fits one developer with an external approver:
 | CR-03 | Upgrade to React 19 | `npm outdated` | **Deferred**: not needed for the objectives; separate risk | roadmap |
 | CR-04 | Upgrade to ESLint 10 | npm deprecation notice | **Rejected for now**: plugin incompatibility (R5) | ADR-0006 |
 | CR-05 | Migrate to TypeScript | maintainability idea | **Deferred**: large effort (TD16); roadmap | roadmap |
+| CR-06 | Warn the user when storage is read-only | rollback rehearsal finding F1 | **Approved** (2 SP, within reserve) | PB-27 |
 
 ## 3.9 Stakeholder communication plan
 

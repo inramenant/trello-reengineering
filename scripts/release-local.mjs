@@ -49,7 +49,7 @@ fs.writeFileSync(path.join(outDir, `${archive}.sha256`), checksumLine);
 const commits = git(`log --no-merges --pretty=format:"- %s (%h)" ${previous}..HEAD`);
 const notes = [
   `# ${tag}`, '',
-  `Released ${new Date().toISOString().slice(0, 10)} · previous release ${previous}`, '',
+  `Released ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC · previous release ${previous}`, '',
   '## Changes', '', commits, '',
   '## Artifact', '', `- \`${archive}\` (static site, serve with any web server or the Docker image)`,
   `- SHA-256: \`${sha256}\``, '',
