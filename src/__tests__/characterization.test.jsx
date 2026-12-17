@@ -7,7 +7,7 @@
  * defect is fixed, the matching test is changed in the same commit, so the
  * history shows the intended behaviour change.
  */
-import { render, screen, within, act } from '@testing-library/react';
+import { render, screen, within, act, cleanup } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
 import { AppProvider } from '../context/AppContext';
@@ -111,12 +111,13 @@ describe('board list', () => {
     expect(screen.getByText('Доска: Sprint')).toBeInTheDocument();
   });
 
-  test('LEGACY-BUG: data is not persisted, so a reload loses every board', async () => {
-    const { unmount } = renderApp();
-    await addBoard('Sprint');
-    unmount();
+  // FIXED (was LEGACY-BUG: data is not persisted, so a reload loses every board)
+  test('boards, columns and tasks survive a reload', async () => {
+    await setupBoard();
+    cleanup(); // simulates closing the page
     renderApp();
-    expect(screen.queryByText('Sprint')).not.toBeInTheDocument();
+    expect(screen.getByText('Доска: Sprint')).toBeInTheDocument();
+    expect(taskTitles('Todo')).toEqual(['A', 'B']);
   });
 });
 
