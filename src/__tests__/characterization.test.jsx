@@ -25,10 +25,7 @@ vi.mock('@hello-pangea/dnd', () => ({
     children({ draggableProps: { 'data-draggable-id': draggableId }, dragHandleProps: {}, innerRef: () => {} }),
 }));
 
-let clock;
 beforeEach(() => {
-  clock = 1_700_000_000_000;
-  vi.spyOn(Date, 'now').mockImplementation(() => ++clock); // unique, deterministic ids
   vi.spyOn(window, 'confirm').mockReturnValue(true);
 });
 afterEach(() => vi.restoreAllMocks());
@@ -254,13 +251,15 @@ describe('tasks', () => {
     expect(within(taskCard('A')).getByText('details')).toBeInTheDocument();
   });
 
-  test('LEGACY-BUG: tasks created in the same millisecond share an id, so toggling one toggles both', async () => {
+  // FIXED (was LEGACY-BUG: tasks created in the same millisecond share an id, so toggling one toggles both)
+  test('tasks created in the same millisecond stay independent', async () => {
     await setupBoard();
-    Date.now.mockImplementation(() => 42);
+    vi.spyOn(Date, 'now').mockReturnValue(42);
     await addTask('Done', 'X');
     await addTask('Done', 'Y');
     await userEvent.click(within(taskCard('X')).getByText('✅'));
-    expect(taskCard('Y')).toHaveClass('completed');
+    expect(taskCard('X')).toHaveClass('completed');
+    expect(taskCard('Y')).not.toHaveClass('completed');
   });
 });
 
