@@ -1,0 +1,4 @@
+$ node scripts/check-bundle-size.mjs dist 85
+JS bundle: 76.77 kB gzip (budget 85 kB) -> OK
+
+exit code: 0
