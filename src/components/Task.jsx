@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import '../styles/Task.css';
 
 /** Presentational: task description editor and completion toggle. */

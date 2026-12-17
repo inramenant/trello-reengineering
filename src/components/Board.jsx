@@ -1,15 +1,10 @@
-import React, { useState } from 'react';
-import { DragDropContext } from 'react-beautiful-dnd';
-import { useBoards } from '../context/AppContext';
+import { useState } from 'react';
+import { DragDropContext } from '@hello-pangea/dnd';
+import { useBoards } from '../context/boardContext';
 import { isValidName } from '../domain/boardReducer';
 import Column from './Column';
+import { toMove } from './dndAdapter';
 import '../styles/Board.css';
-
-/** Translates the DnD library's result into the domain's move-task command. */
-export const toMove = ({ source, destination }) => ({
-  source: { columnId: source.droppableId, index: source.index },
-  destination: destination && { columnId: destination.droppableId, index: destination.index },
-});
 
 const Board = ({ board }) => {
   const { actions } = useBoards();

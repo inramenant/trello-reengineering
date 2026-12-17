@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Droppable, Draggable } from 'react-beautiful-dnd';
-import { useBoards } from '../context/AppContext';
+import { useState } from 'react';
+import { Droppable, Draggable } from '@hello-pangea/dnd';
+import { useBoards } from '../context/boardContext';
 import { isValidName } from '../domain/boardReducer';
 import TaskCard from './TaskCard';
 import '../styles/Column.css';
