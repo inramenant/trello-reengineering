@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useBoards } from '../context/AppContext';
+import { useState } from 'react';
+import { useBoards } from '../context/boardContext';
 import { isValidName } from '../domain/boardReducer';
 import '../styles/BoardList.css';
 

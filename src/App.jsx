@@ -1,5 +1,4 @@
-import React from 'react';
-import { useBoards } from './context/AppContext';
+import { useBoards } from './context/boardContext';
 import { selectActiveBoard } from './domain/boardReducer';
 import BoardList from './components/BoardList';
 import Board from './components/Board';

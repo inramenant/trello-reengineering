@@ -56,6 +56,19 @@ const config = {
   },
 };
 
+/** Source lines: non-blank lines that are not entirely comments. */
+const countSloc = (lines) => {
+  let inBlock = false;
+  let sloc = 0;
+  for (const raw of lines) {
+    const l = raw.trim();
+    if (inBlock) inBlock = !l.includes('*/');
+    else if (l.startsWith('/*')) inBlock = !l.includes('*/');
+    else if (l && !l.startsWith('//')) sloc++;
+  }
+  return sloc;
+};
+
 const perFile = [];
 const functions = [];
 let maxDepth = 0;
@@ -64,15 +77,7 @@ for (const f of files) {
   const code = fs.readFileSync(f, 'utf8');
   const rel = path.relative(srcDir, f).replace(/\\/g, '/');
   const lines = code.split(/\r?\n/);
-  let inBlock = false;
-  let sloc = 0;
-  for (const raw of lines) {
-    const l = raw.trim();
-    if (inBlock) { if (l.includes('*/')) inBlock = false; continue; }
-    if (!l || l.startsWith('//')) continue;
-    if (l.startsWith('/*')) { if (!l.includes('*/')) inBlock = true; continue; }
-    sloc++;
-  }
+  const sloc = countSloc(lines);
   const msgs = linter.verify(code, config, { filename: f });
   const fatal = msgs.find((m) => m.fatal || (m.ruleId === null && m.severity === 1));
   if (fatal) throw new Error(`${rel}: ${fatal.message}`);

@@ -7,7 +7,6 @@
  * defect is fixed, the matching test is changed in the same commit, so the
  * history shows the intended behaviour change.
  */
-import React from 'react';
 import { render, screen, within, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
@@ -15,7 +14,7 @@ import { AppProvider } from '../context/AppContext';
 
 // Drag-and-drop cannot be driven in jsdom, so the DnD library is replaced by a
 // stub that captures the onDragEnd handler the Board registers.
-jest.mock('react-beautiful-dnd', () => ({
+vi.mock('@hello-pangea/dnd', () => ({
   DragDropContext: ({ onDragEnd, children }) => {
     global.__onDragEnd = onDragEnd;
     return children;
@@ -29,10 +28,10 @@ jest.mock('react-beautiful-dnd', () => ({
 let clock;
 beforeEach(() => {
   clock = 1_700_000_000_000;
-  jest.spyOn(Date, 'now').mockImplementation(() => ++clock); // unique, deterministic ids
-  jest.spyOn(window, 'confirm').mockReturnValue(true);
+  vi.spyOn(Date, 'now').mockImplementation(() => ++clock); // unique, deterministic ids
+  vi.spyOn(window, 'confirm').mockReturnValue(true);
 });
-afterEach(() => jest.restoreAllMocks());
+afterEach(() => vi.restoreAllMocks());
 
 const renderApp = () =>
   render(
