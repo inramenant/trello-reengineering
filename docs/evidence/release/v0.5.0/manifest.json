@@ -1,0 +1,19 @@
+{
+  "tag": "v0.5.0",
+  "previous": "v0.4.0",
+  "commit": "be824e74dd2cedfed20d8902bc82ad73e13a336f",
+  "archive": "trello-boards-v0.5.0.tar.gz",
+  "sha256": "391e7ea80de16df16201df7b3903b2696cc5ae5ff7975a9f3223d120e18e75c9",
+  "bytes": 98217,
+  "node": "v26.15.1",
+  "files": [
+    "assets/index-BquDPqsG.css",
+    "assets/index-Yt8qboQR.js",
+    "favicon.ico",
+    "index.html",
+    "logo192.png",
+    "logo512.png",
+    "manifest.json",
+    "robots.txt"
+  ]
+}
