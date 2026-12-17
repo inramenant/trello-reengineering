@@ -36,3 +36,27 @@ versions, so it gives the same results when run against the legacy tree.)
 | Duplication (jscpd, 30 tokens) | 19 lines, 3 clones (3.32%) | `metrics/jscpd/` |
 | "Rebuild columns" sites | **10** places in 3 components know the board data shape | `metrics/metrics.md` |
 | Persistence | None. All data is lost on page reload | code inspection |
+
+## Characterization test suite (safety net)
+
+`src/__tests__/characterization.test.jsx` replaces the broken template test (`App.test.js`).
+It drives the legacy UI with Testing Library and records current behaviour, defects included.
+
+```bash
+CI=true npx react-scripts test --watchAll=false --verbose --coverage   # -> characterization-tests.log
+```
+
+| Result | Value |
+|---|---|
+| Tests | 21 / 21 passing on the **unchanged** legacy code |
+| Statement / branch / function / line coverage | 93.5% / 88.2% / 93.4% / 94.2% |
+
+Defects pinned as `LEGACY-BUG` tests (each will be fixed in a separate, traceable commit):
+
+1. Clicking a board's ✏️ also opens the board (click event bubbles to the parent).
+   **As a result, board renaming can never be reached** (`BoardList.jsx` lines 29–34 are never covered).
+2. Cancelling a board delete still opens the board (same cause).
+3. No persistence: reloading the page loses all data.
+4. Rejected blank input is not cleared, and names are never trimmed (`"  Done"`).
+5. IDs come from `Date.now()`: two items created in the same millisecond share an ID,
+   so toggling one task also toggles the other (React also warns about duplicate keys).
