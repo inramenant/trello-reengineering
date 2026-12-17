@@ -1,38 +1,28 @@
 import React, { useState } from 'react';
-import TaskCard from './TaskCard';
 import { Droppable, Draggable } from 'react-beautiful-dnd';
+import { useBoards } from '../context/AppContext';
+import { isValidName } from '../domain/boardReducer';
+import TaskCard from './TaskCard';
 import '../styles/Column.css';
 
-const Column = ({ column, board, updateBoardColumns }) => {
+const Column = ({ boardId, column }) => {
+  const { actions } = useBoards();
   const [newTaskName, setNewTaskName] = useState('');
   const [editing, setEditing] = useState(false);
   const [newName, setNewName] = useState(column.name);
 
   const addTask = () => {
-    if (!newTaskName.trim()) return;
-    const newTask = {
-      id: Date.now().toString(), // IDs should be strings for react-beautiful-dnd
-      title: newTaskName,
-      completed: false,
-    };
-    const updatedColumns = board.columns.map((col) =>
-      col.id === column.id ? { ...col, tasks: [...col.tasks, newTask] } : col
-    );
-    updateBoardColumns(updatedColumns);
+    if (!isValidName(newTaskName)) return;
+    actions.addTask(boardId, column.id, newTaskName);
     setNewTaskName('');
   };
 
   const deleteColumn = () => {
-    if (window.confirm('Удалить колонку?')) {
-      updateBoardColumns(board.columns.filter((col) => col.id !== column.id));
-    }
+    if (window.confirm('Удалить колонку?')) actions.deleteColumn(boardId, column.id);
   };
 
   const saveNewName = () => {
-    const updatedColumns = board.columns.map((col) =>
-      col.id === column.id ? { ...col, name: newName } : col
-    );
-    updateBoardColumns(updatedColumns);
+    actions.renameColumn(boardId, column.id, newName);
     setEditing(false);
   };
 
@@ -51,36 +41,23 @@ const Column = ({ column, board, updateBoardColumns }) => {
         </h3>
       )}
 
-
       <Droppable droppableId={column.id}>
         {(provided) => (
-          <div
-            className="task-list"
-            {...provided.droppableProps}
-            ref={provided.innerRef}
-          >
-        
+          <div className="task-list" {...provided.droppableProps} ref={provided.innerRef}>
             {column.tasks.map((task, index) => (
               <Draggable key={task.id} draggableId={task.id} index={index}>
-                {(provided) => (
+                {(dragProvided) => (
                   <div
                     className="draggable-task"
-                    ref={provided.innerRef}
-                    {...provided.draggableProps}
-                    {...provided.dragHandleProps}
+                    ref={dragProvided.innerRef}
+                    {...dragProvided.draggableProps}
+                    {...dragProvided.dragHandleProps}
                   >
-                    <TaskCard
-                      task={task}
-                      column={column}
-                      board={board}
-                      updateBoardColumns={updateBoardColumns}
-                    />
+                    <TaskCard boardId={boardId} columnId={column.id} task={task} />
                   </div>
                 )}
               </Draggable>
             ))}
-
-            
             {provided.placeholder}
           </div>
         )}

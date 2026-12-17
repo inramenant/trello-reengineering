@@ -1,35 +1,26 @@
-import React, { useContext, useState } from 'react';
-import { AppContext } from '../context/AppContext';
+import React, { useState } from 'react';
+import { useBoards } from '../context/AppContext';
+import { isValidName } from '../domain/boardReducer';
 import '../styles/BoardList.css';
 
 const BoardList = () => {
-  const { boards, setBoards, setActiveBoardId } = useContext(AppContext);
+  const { state, actions } = useBoards();
   const [newBoardName, setNewBoardName] = useState('');
   const [editingBoardId, setEditingBoardId] = useState(null);
   const [editedName, setEditedName] = useState('');
 
   const addBoard = () => {
-    if (!newBoardName.trim()) return;
-    const newBoard = {
-      id: Date.now(),
-      name: newBoardName,
-      columns: [],
-    };
-    setBoards([...boards, newBoard]);
+    if (!isValidName(newBoardName)) return;
+    actions.addBoard(newBoardName);
     setNewBoardName('');
   };
 
   const deleteBoard = (id) => {
-    if (window.confirm('Удалить доску?')) {
-      setBoards(boards.filter((b) => b.id !== id));
-    }
+    if (window.confirm('Удалить доску?')) actions.deleteBoard(id);
   };
 
   const saveEditedBoard = (id) => {
-    const updated = boards.map((b) =>
-      b.id === id ? { ...b, name: editedName } : b
-    );
-    setBoards(updated);
+    actions.renameBoard(id, editedName);
     setEditingBoardId(null);
     setEditedName('');
   };
@@ -47,19 +38,16 @@ const BoardList = () => {
         <button onClick={addBoard}>Добавить</button>
       </div>
       <ul>
-        {boards.map((board) => (
-          <div key={board.id} className="board" onClick={() => setActiveBoardId(board.id)}>
+        {state.boards.map((board) => (
+          <div key={board.id} className="board" onClick={() => actions.openBoard(board.id)}>
             {editingBoardId === board.id ? (
               <>
-                <input
-                  value={editedName}
-                  onChange={(e) => setEditedName(e.target.value)}
-                />
+                <input value={editedName} onChange={(e) => setEditedName(e.target.value)} />
                 <button onClick={() => saveEditedBoard(board.id)}>Сохранить</button>
               </>
             ) : (
               <>
-                <span >{board.name}</span>
+                <span>{board.name}</span>
                 <button
                   onClick={() => {
                     setEditingBoardId(board.id);
@@ -74,7 +62,6 @@ const BoardList = () => {
           </div>
         ))}
       </ul>
-      
     </div>
   );
 };

@@ -1,71 +1,39 @@
 import React, { useState } from 'react';
+import { useBoards } from '../context/AppContext';
+import Task from './Task';
 import '../styles/TaskCard.css';
-import Task from './Task'
 
-const TaskCard = ({ task, column, board, updateBoardColumns }) => {
-    const [editing, setEditing] = useState(false);
-    const [newTitle, setNewTitle] = useState(task.title);
+const TaskCard = ({ boardId, columnId, task }) => {
+  const { actions } = useBoards();
+  const [editing, setEditing] = useState(false);
+  const [newTitle, setNewTitle] = useState(task.title);
 
-    const toggleComplete = () => {
-        const updatedTasks = column.tasks.map((t) =>
-            t.id === task.id ? { ...t, completed: !t.completed } : t
-    );
-        const updatedColumns = board.columns.map((col) =>
-            col.id === column.id ? { ...col, tasks: updatedTasks } : col
-    );
-    updateBoardColumns(updatedColumns);
-};
-
-const deleteTask = () => {
-    const updatedTasks = column.tasks.filter((t) => t.id !== task.id);
-    const updatedColumns = board.columns.map((col) =>
-        col.id === column.id ? { ...col, tasks: updatedTasks } : col
-    );
-        updateBoardColumns(updatedColumns);
-};
-
-const saveNewTitle = () => {
-    const updatedTasks = column.tasks.map((t) =>
-        t.id === task.id ? { ...t, title: newTitle } : t
-    );
-    const updatedColumns = board.columns.map((col) =>
-        col.id === column.id ? { ...col, tasks: updatedTasks } : col
-    );
-    updateBoardColumns(updatedColumns);
+  const saveNewTitle = () => {
+    actions.updateTask(boardId, columnId, task.id, { title: newTitle });
     setEditing(false);
-};
+  };
 
-return (
+  return (
     <div className={`task-card ${task.completed ? 'completed' : ''}`}>
-        {editing ? (
+      {editing ? (
         <>
-            <input value={newTitle} onChange={(e) => setNewTitle(e.target.value)} />
-            <button onClick={saveNewTitle}>Сохранить</button>
+          <input value={newTitle} onChange={(e) => setNewTitle(e.target.value)} />
+          <button onClick={saveNewTitle}>Сохранить</button>
         </>
-) : (
+      ) : (
         <>
-            
-            <p >{task.title}</p>
-            <div className="task-actions">
-                <button onClick={() => setEditing(true)}>✏️</button>
-                <button onClick={deleteTask}>🗑️</button>
-            </div>
-            <Task
-            key={task.id}
+          <p>{task.title}</p>
+          <div className="task-actions">
+            <button onClick={() => setEditing(true)}>✏️</button>
+            <button onClick={() => actions.deleteTask(boardId, columnId, task.id)}>🗑️</button>
+          </div>
+          <Task
             task={task}
-            onEdit={(updatedTask) => {
-                const updatedTasks = column.tasks.map((t) =>
-                t.id === task.id ? updatedTask : t
-                );
-                const updatedColumns = board.columns.map((col) =>
-                col.id === column.id ? { ...col, tasks: updatedTasks } : col
-                );
-                updateBoardColumns(updatedColumns);
-            }}
-            onToggleComplete={toggleComplete}
-            />
+            onEdit={(changes) => actions.updateTask(boardId, columnId, task.id, changes)}
+            onToggleComplete={() => actions.toggleTask(boardId, columnId, task.id)}
+          />
         </>
-    )}
+      )}
     </div>
   );
 };

@@ -1,20 +1,15 @@
-import React, { useContext } from 'react';
-import { AppContext } from './context/AppContext';
+import React from 'react';
+import { useBoards } from './context/AppContext';
+import { selectActiveBoard } from './domain/boardReducer';
 import BoardList from './components/BoardList';
-import Board from './components/Board.jsx'; 
-import '../src/styles/App.css';
+import Board from './components/Board';
+import './styles/App.css';
 
 function App() {
-  const { activeBoardId, boards } = useContext(AppContext);
+  const { state } = useBoards();
+  const board = selectActiveBoard(state);
 
-  const board = boards.find((b) => b.id === activeBoardId);
-
-  return (
-    <div className="App">
-      {board ? <Board board={board} /> : <BoardList />}
-    </div>
-  );
+  return <div className="App">{board ? <Board board={board} /> : <BoardList />}</div>;
 }
 
 export default App;
-

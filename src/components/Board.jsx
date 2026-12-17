@@ -1,78 +1,43 @@
-import React, { useContext, useState } from 'react';
-import { AppContext } from '../context/AppContext';
-import Column from './Column';
+import React, { useState } from 'react';
 import { DragDropContext } from 'react-beautiful-dnd';
+import { useBoards } from '../context/AppContext';
+import { isValidName } from '../domain/boardReducer';
+import Column from './Column';
 import '../styles/Board.css';
 
+/** Translates the DnD library's result into the domain's move-task command. */
+export const toMove = ({ source, destination }) => ({
+  source: { columnId: source.droppableId, index: source.index },
+  destination: destination && { columnId: destination.droppableId, index: destination.index },
+});
+
 const Board = ({ board }) => {
-  const { boards, setBoards, setActiveBoardId } = useContext(AppContext);
+  const { actions } = useBoards();
   const [newColumnName, setNewColumnName] = useState('');
 
-  const updateBoard = (updatedColumns) => {
-    const updatedBoard = { ...board, columns: updatedColumns };
-    const updatedBoards = boards.map(b => b.id === board.id ? updatedBoard : b);
-    setBoards(updatedBoards);
-  };
-
   const addColumn = () => {
-    if (!newColumnName.trim()) return;
-    const newColumn = {
-      id: Date.now().toString(), // important: use string for droppableId
-      name: newColumnName,
-      tasks: [],
-    };
-    updateBoard([...board.columns, newColumn]);
+    if (!isValidName(newColumnName)) return;
+    actions.addColumn(board.id, newColumnName);
     setNewColumnName('');
   };
 
   const onDragEnd = (result) => {
-    const { source, destination } = result;
-    if (!destination) return;
-
-    const sourceCol = board.columns.find(col => col.id.toString() === source.droppableId);
-    const destCol = board.columns.find(col => col.id.toString() === destination.droppableId);
-
-    if (!sourceCol || !destCol) return;
-
-    const sourceTasks = Array.from(sourceCol.tasks);
-    const [movedTask] = sourceTasks.splice(source.index, 1);
-
-    if (sourceCol.id === destCol.id) {
-      sourceTasks.splice(destination.index, 0, movedTask);
-      const updatedColumns = board.columns.map(col =>
-        col.id === sourceCol.id ? { ...col, tasks: sourceTasks } : col
-      );
-      updateBoard(updatedColumns);
-    } else {
-      const destTasks = Array.from(destCol.tasks);
-      destTasks.splice(destination.index, 0, movedTask);
-
-      const updatedColumns = board.columns.map(col => {
-        if (col.id === sourceCol.id) return { ...col, tasks: sourceTasks };
-        if (col.id === destCol.id) return { ...col, tasks: destTasks };
-        return col;
-      });
-
-      updateBoard(updatedColumns);
-    }
+    const { source, destination } = toMove(result);
+    actions.moveTask(board.id, source, destination);
   };
 
   return (
     <div className="board">
       <div className="board-name">
         <h3>Доска: {board.name}</h3>
-        <button onClick={() => setActiveBoardId(null)}>↩️</button>
+        <button onClick={actions.closeBoard}>↩️</button>
       </div>
 
       <DragDropContext onDragEnd={onDragEnd}>
         <div className="columns">
           {board.columns.map((column) => (
             <div key={column.id} className="co">
-              <Column
-                column={column}
-                board={board}
-                updateBoardColumns={updateBoard}
-              />
+              <Column boardId={board.id} column={column} />
             </div>
           ))}
 
