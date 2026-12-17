@@ -15,6 +15,18 @@ modernised from a legacy Create React App project as the final project for
 
 Full numbers: [docs/evidence/comparison.md](docs/evidence/comparison.md).
 
+## Documentation
+
+| Document | Content |
+|---|---|
+| [1. Problem definition](docs/01-problem-definition.md) | Context, stakeholders, business problem, constraints, objectives, success criteria |
+| [2. Current-state analysis](docs/02-current-state-analysis.md) | Life cycle, recovered architecture and dependencies, metrics, code smells, defects, debt register |
+| [3. Governance plan](docs/03-governance-plan.md) | Life-cycle choice, scope/WBS, backlog, PERT estimates, schedule, RACI, risks, change control, communication, Definition of Done |
+| [4. Modernization strategy](docs/04-modernization-strategy.md) | Alternatives and decision matrix, technical decisions, target architecture, data migration, roadmap |
+| [5. Validation](docs/05-validation.md) | Success criteria vs results, quality and security checks |
+| [Architecture decision records](docs/adr/README.md) | ADR-0001 to ADR-0006 |
+| [Rollback plan](docs/rollback-plan.md) | Release units, persistence safety, procedures |
+| [Evidence](docs/evidence/comparison.md) | Baseline and after logs, metrics, before/after comparison |
 
 ## Requirements
 
