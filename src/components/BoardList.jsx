@@ -2,8 +2,6 @@ import { useState } from 'react';
 import { useBoards } from '../context/boardContext';
 import '../styles/BoardList.css';
 
-const stop = (e) => e.stopPropagation();
-
 const BoardList = () => {
   const { state, actions } = useBoards();
   const [newBoardName, setNewBoardName] = useState('');
@@ -17,6 +15,11 @@ const BoardList = () => {
 
   const deleteBoard = (id) => {
     if (window.confirm('Удалить доску?')) actions.deleteBoard(id);
+  };
+
+  const startEditing = (board) => {
+    setEditingBoardId(board.id);
+    setEditedName(board.name);
   };
 
   const saveEditedBoard = (id) => {
@@ -34,41 +37,38 @@ const BoardList = () => {
           value={newBoardName}
           onChange={(e) => setNewBoardName(e.target.value)}
           placeholder="Новая доска"
+          aria-label="Название новой доски"
         />
         <button onClick={addBoard}>Добавить</button>
       </div>
+      {/* Only the name button opens a board: sibling controls can no longer
+          trigger it (LEGACY-BUG 1/2), and it is reachable by keyboard. */}
       <ul>
         {state.boards.map((board) => (
-          <div key={board.id} className="board" onClick={() => actions.openBoard(board.id)}>
-            {/* Controls stop propagation so they never also open the board (LEGACY-BUG 1/2). */}
+          <li key={board.id} className="board">
             {editingBoardId === board.id ? (
-              <span className="board-edit" onClick={stop}>
-                <input value={editedName} onChange={(e) => setEditedName(e.target.value)} />
+              <>
+                <input
+                  value={editedName}
+                  onChange={(e) => setEditedName(e.target.value)}
+                  aria-label="Новое название доски"
+                />
                 <button onClick={() => saveEditedBoard(board.id)}>Сохранить</button>
-              </span>
+              </>
             ) : (
               <>
-                <span>{board.name}</span>
-                <button
-                  onClick={(e) => {
-                    stop(e);
-                    setEditingBoardId(board.id);
-                    setEditedName(board.name);
-                  }}
-                >
+                <button className="board-open" onClick={() => actions.openBoard(board.id)}>
+                  {board.name}
+                </button>
+                <button onClick={() => startEditing(board)} aria-label={`Переименовать доску ${board.name}`} title="Переименовать">
                   ✏️
                 </button>
-                <button
-                  onClick={(e) => {
-                    stop(e);
-                    deleteBoard(board.id);
-                  }}
-                >
+                <button onClick={() => deleteBoard(board.id)} aria-label={`Удалить доску ${board.name}`} title="Удалить">
                   🗑️
                 </button>
               </>
             )}
-          </div>
+          </li>
         ))}
       </ul>
     </div>

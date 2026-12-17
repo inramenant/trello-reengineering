@@ -28,13 +28,15 @@ const Column = ({ boardId, column }) => {
     <div className="column">
       {editing ? (
         <div className="edit-column">
-          <input value={newName} onChange={(e) => setNewName(e.target.value)} />
+          <input value={newName} onChange={(e) => setNewName(e.target.value)} aria-label="Новое название колонки" />
           <button onClick={saveNewName}>Сохранить</button>
         </div>
       ) : (
         <h3>
           {column.name}
           <button
+            aria-label={`Переименовать колонку ${column.name}`}
+            title="Переименовать"
             onClick={() => {
               setNewName(column.name);
               setEditing(true);
@@ -42,7 +44,9 @@ const Column = ({ boardId, column }) => {
           >
             ✏️
           </button>
-          <button onClick={deleteColumn}>🗑️</button>
+          <button onClick={deleteColumn} aria-label={`Удалить колонку ${column.name}`} title="Удалить">
+            🗑️
+          </button>
         </h3>
       )}
 
@@ -74,6 +78,7 @@ const Column = ({ boardId, column }) => {
           value={newTaskName}
           onChange={(e) => setNewTaskName(e.target.value)}
           placeholder="Новая задача"
+          aria-label={`Новая задача в колонке ${column.name}`}
         />
         <button onClick={addTask}>Добавить</button>
       </div>

@@ -17,7 +17,7 @@ const TaskCard = ({ boardId, columnId, task }) => {
     <div className={`task-card ${task.completed ? 'completed' : ''}`}>
       {editing ? (
         <>
-          <input value={newTitle} onChange={(e) => setNewTitle(e.target.value)} />
+          <input value={newTitle} onChange={(e) => setNewTitle(e.target.value)} aria-label="Новое название задачи" />
           <button onClick={saveNewTitle}>Сохранить</button>
         </>
       ) : (
@@ -25,6 +25,8 @@ const TaskCard = ({ boardId, columnId, task }) => {
           <p>{task.title}</p>
           <div className="task-actions">
             <button
+              aria-label={`Переименовать задачу ${task.title}`}
+              title="Переименовать"
               onClick={() => {
                 setNewTitle(task.title);
                 setEditing(true);
@@ -32,7 +34,13 @@ const TaskCard = ({ boardId, columnId, task }) => {
             >
               ✏️
             </button>
-            <button onClick={() => actions.deleteTask(boardId, columnId, task.id)}>🗑️</button>
+            <button
+              onClick={() => actions.deleteTask(boardId, columnId, task.id)}
+              aria-label={`Удалить задачу ${task.title}`}
+              title="Удалить"
+            >
+              🗑️
+            </button>
           </div>
           <Task
             task={task}

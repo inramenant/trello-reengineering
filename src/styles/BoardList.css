@@ -52,20 +52,32 @@
     list-style: none;
     padding: 0;
 }
-.board-list div {
+.board-list .new-board,
+.board-list .board {
     display: flex;
     align-items: center;
     gap: 10px;
     margin-bottom: 5px;
 }
-.board-list div span {
+.board-list .board .board-open {
     flex: 1;
     cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
 }
-.board-list div button {
+.board-list .board button {
     padding: 4px;
     font-size: 14px;
     cursor: pointer;
+}
+.board-list .board button:focus-visible,
+.board-list .board .board-open:focus-visible {
+    outline: 2px solid #339989;
+    outline-offset: 2px;
 }
 .add-board input {
     padding: 6px;

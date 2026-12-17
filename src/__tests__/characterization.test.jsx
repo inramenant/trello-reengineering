@@ -43,8 +43,8 @@ const addBoard = async (name) => {
   await userEvent.type(input, name);
   await userEvent.click(within(input.parentElement).getByText('Добавить'));
 };
-const boardItem = (name) => screen.getByText(name, { selector: 'span' }).closest('.board');
-const openBoard = async (name) => userEvent.click(screen.getByText(name, { selector: 'span' }));
+const boardItem = (name) => screen.getByRole('button', { name }).closest('.board');
+const openBoard = async (name) => userEvent.click(screen.getByRole('button', { name }));
 const addColumn = async (name) => {
   await userEvent.type(screen.getByPlaceholderText('Имя колонки'), name);
   await userEvent.click(screen.getByText('Добавить колонну'));

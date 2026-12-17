@@ -23,7 +23,9 @@ const Board = ({ board }) => {
     <div className="board">
       <div className="board-name">
         <h3>Доска: {board.name}</h3>
-        <button onClick={actions.closeBoard}>↩️</button>
+        <button onClick={actions.closeBoard} aria-label="Назад к списку досок" title="Назад">
+          ↩️
+        </button>
       </div>
 
       <DragDropContext onDragEnd={onDragEnd}>
@@ -39,6 +41,7 @@ const Board = ({ board }) => {
               value={newColumnName}
               onChange={(e) => setNewColumnName(e.target.value)}
               placeholder="Имя колонки"
+              aria-label="Название новой колонки"
             />
             <button onClick={addColumn}>Добавить колонну</button>
           </div>
