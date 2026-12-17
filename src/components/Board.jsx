@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { DragDropContext } from '@hello-pangea/dnd';
 import { useBoards } from '../context/boardContext';
-import { isValidName } from '../domain/boardReducer';
 import Column from './Column';
 import { toMove } from './dndAdapter';
 import '../styles/Board.css';
@@ -11,7 +10,6 @@ const Board = ({ board }) => {
   const [newColumnName, setNewColumnName] = useState('');
 
   const addColumn = () => {
-    if (!isValidName(newColumnName)) return;
     actions.addColumn(board.id, newColumnName);
     setNewColumnName('');
   };
@@ -25,7 +23,9 @@ const Board = ({ board }) => {
     <div className="board">
       <div className="board-name">
         <h3>Доска: {board.name}</h3>
-        <button onClick={actions.closeBoard}>↩️</button>
+        <button onClick={actions.closeBoard} aria-label="Назад к списку досок" title="Назад">
+          ↩️
+        </button>
       </div>
 
       <DragDropContext onDragEnd={onDragEnd}>
@@ -41,6 +41,7 @@ const Board = ({ board }) => {
               value={newColumnName}
               onChange={(e) => setNewColumnName(e.target.value)}
               placeholder="Имя колонки"
+              aria-label="Название новой колонки"
             />
             <button onClick={addColumn}>Добавить колонну</button>
           </div>

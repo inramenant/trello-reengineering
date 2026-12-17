@@ -19,16 +19,24 @@ const Task = ({ task, onEdit, onToggleComplete }) => {
             value={editedDescription}
             onChange={(e) => setEditedDescription(e.target.value)}
             placeholder="Описание"
+            aria-label="Описание задачи"
           />
           <button onClick={saveEdit}>Сохранить</button>
         </>
       ) : (
         <>
-          <h5>{task.name}</h5>
           {task.description && <p>{task.description}</p>}
           <div className="task-buttons">
-            <button onClick={() => setIsEditing(true)}>✏️</button>
-            <button onClick={onToggleComplete}>{task.completed ? '↩️' : '✅'}</button>
+            <button onClick={() => setIsEditing(true)} aria-label={`Изменить описание задачи ${task.title}`} title="Описание">
+              ✏️
+            </button>
+            <button
+              onClick={onToggleComplete}
+              aria-pressed={!!task.completed}
+              aria-label={task.completed ? `Вернуть задачу ${task.title} в работу` : `Отметить задачу ${task.title} выполненной`}
+            >
+              {task.completed ? '↩️' : '✅'}
+            </button>
           </div>
         </>
       )}

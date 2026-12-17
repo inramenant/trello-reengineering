@@ -138,3 +138,34 @@ describe('moving tasks', () => {
 test('unknown actions return the same state', () => {
   expect(boardReducer(initialState, { type: 'nope' })).toBe(initialState);
 });
+
+describe('name normalisation (fix for LEGACY-BUG 4)', () => {
+  test('added names and titles are trimmed', () => {
+    const s = run((a) => a.addBoard('  B '), (a) => a.addColumn('id1', ' C '), (a) => a.addTask('id1', 'id2', ' T '));
+    expect(board(s).name).toBe('B');
+    expect(board(s).columns[0].name).toBe('C');
+    expect(board(s).columns[0].tasks[0].title).toBe('T');
+  });
+
+  test.each([
+    ['board', { type: T.BOARD_RENAMED, payload: { boardId: 'id1', name: ' ' } }],
+    ['column', { type: T.COLUMN_RENAMED, payload: { boardId: 'id1', columnId: 'id2', name: '' } }],
+    ['task title', { type: T.TASK_UPDATED, payload: { boardId: 'id1', columnId: 'id2', taskId: 'id4', changes: { title: ' ' } } }],
+  ])('blank %s rename is rejected', (_, action) => {
+    const s = seeded();
+    expect(boardReducer(s, action)).toBe(s);
+  });
+
+  test('renames are trimmed', () => {
+    let s = seeded();
+    s = boardReducer(s, { type: T.BOARD_RENAMED, payload: { boardId: 'id1', name: ' X ' } });
+    s = boardReducer(s, { type: T.TASK_UPDATED, payload: { boardId: 'id1', columnId: 'id2', taskId: 'id4', changes: { title: ' Y ' } } });
+    expect(board(s).name).toBe('X');
+    expect(board(s).columns[0].tasks[0].title).toBe('Y');
+  });
+
+  test('description-only updates do not touch the title', () => {
+    const s = boardReducer(seeded(), { type: T.TASK_UPDATED, payload: { boardId: 'id1', columnId: 'id2', taskId: 'id4', changes: { description: 'd' } } });
+    expect(board(s).columns[0].tasks[0]).toMatchObject({ title: 'A', description: 'd' });
+  });
+});

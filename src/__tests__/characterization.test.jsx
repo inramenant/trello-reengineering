@@ -25,10 +25,7 @@ vi.mock('@hello-pangea/dnd', () => ({
     children({ draggableProps: { 'data-draggable-id': draggableId }, dragHandleProps: {}, innerRef: () => {} }),
 }));
 
-let clock;
 beforeEach(() => {
-  clock = 1_700_000_000_000;
-  vi.spyOn(Date, 'now').mockImplementation(() => ++clock); // unique, deterministic ids
   vi.spyOn(window, 'confirm').mockReturnValue(true);
 });
 afterEach(() => vi.restoreAllMocks());
@@ -46,8 +43,8 @@ const addBoard = async (name) => {
   await userEvent.type(input, name);
   await userEvent.click(within(input.parentElement).getByText('Добавить'));
 };
-const boardItem = (name) => screen.getByText(name, { selector: 'span' }).closest('.board');
-const openBoard = async (name) => userEvent.click(screen.getByText(name, { selector: 'span' }));
+const boardItem = (name) => screen.getByRole('button', { name }).closest('.board');
+const openBoard = async (name) => userEvent.click(screen.getByRole('button', { name }));
 const addColumn = async (name) => {
   await userEvent.type(screen.getByPlaceholderText('Имя колонки'), name);
   await userEvent.click(screen.getByText('Добавить колонну'));
@@ -96,19 +93,36 @@ describe('board list', () => {
     expect(screen.queryByText('Sprint')).not.toBeInTheDocument();
   });
 
-  test('LEGACY-BUG: clicking a board\'s edit button also opens the board (event bubbling)', async () => {
+  // FIXED (was LEGACY-BUG: clicking a board's edit button also opens the board)
+  test('clicking a board\'s edit button edits in place without opening it', async () => {
     renderApp();
     await addBoard('Sprint');
     await userEvent.click(within(boardItem('Sprint')).getByText('✏️'));
-    expect(screen.getByText('Доска: Sprint')).toBeInTheDocument();
+    expect(screen.queryByText('Доска: Sprint')).not.toBeInTheDocument();
+    expect(screen.getByDisplayValue('Sprint')).toBeInTheDocument();
   });
 
-  test('LEGACY-BUG: cancelling a board delete still opens the board', async () => {
+  test('renames a board (unreachable in the legacy version)', async () => {
+    renderApp();
+    await addBoard('Sprint');
+    await userEvent.click(within(boardItem('Sprint')).getByText('✏️'));
+    const input = screen.getByDisplayValue('Sprint');
+    await userEvent.click(input); // clicking into the field must not open the board either
+    await userEvent.clear(input);
+    await userEvent.type(input, 'Release');
+    await userEvent.click(screen.getByText('Сохранить'));
+    expect(boardItem('Release')).toBeInTheDocument();
+    expect(screen.queryByText('Доска: Release')).not.toBeInTheDocument();
+  });
+
+  // FIXED (was LEGACY-BUG: cancelling a board delete still opens the board)
+  test('cancelling a board delete keeps the board and stays on the list', async () => {
     window.confirm.mockReturnValue(false);
     renderApp();
     await addBoard('Sprint');
     await userEvent.click(within(boardItem('Sprint')).getByText('🗑️'));
-    expect(screen.getByText('Доска: Sprint')).toBeInTheDocument();
+    expect(screen.queryByText('Доска: Sprint')).not.toBeInTheDocument();
+    expect(boardItem('Sprint')).toBeInTheDocument();
   });
 
   // FIXED (was LEGACY-BUG: data is not persisted, so a reload loses every board)
@@ -145,13 +159,26 @@ describe('board and columns', () => {
     expect(columnNames()).toEqual(['Todo', 'Done']);
   });
 
-  test('LEGACY-BUG: a rejected blank name stays in the input and names are not trimmed', async () => {
+  // FIXED (was LEGACY-BUG: a rejected blank name stays in the input and names are not trimmed)
+  test('a rejected blank name clears the input and names are trimmed', async () => {
     renderApp();
     await addBoard('Sprint');
     await openBoard('Sprint');
     await addColumn('  ');
-    await addColumn('Done');
-    expect(columnNames()).toEqual(['  Done']);
+    expect(screen.getByPlaceholderText('Имя колонки')).toHaveValue('');
+    await addColumn('  Done ');
+    expect(columnNames()).toEqual(['Done']);
+  });
+
+  test('renaming a column to a blank name keeps the old name', async () => {
+    await setupBoard();
+    const col = column('Todo');
+    await userEvent.click(within(col.querySelector('h3')).getByText('✏️'));
+    const input = within(col).getByDisplayValue('Todo');
+    await userEvent.clear(input);
+    await userEvent.type(input, '   ');
+    await userEvent.click(within(input.parentElement).getByText('Сохранить'));
+    expect(columnNames()).toEqual(['Todo', 'Done']);
   });
 
   test('renames a column', async () => {
@@ -224,13 +251,15 @@ describe('tasks', () => {
     expect(within(taskCard('A')).getByText('details')).toBeInTheDocument();
   });
 
-  test('LEGACY-BUG: tasks created in the same millisecond share an id, so toggling one toggles both', async () => {
+  // FIXED (was LEGACY-BUG: tasks created in the same millisecond share an id, so toggling one toggles both)
+  test('tasks created in the same millisecond stay independent', async () => {
     await setupBoard();
-    Date.now.mockImplementation(() => 42);
+    vi.spyOn(Date, 'now').mockReturnValue(42);
     await addTask('Done', 'X');
     await addTask('Done', 'Y');
     await userEvent.click(within(taskCard('X')).getByText('✅'));
-    expect(taskCard('Y')).toHaveClass('completed');
+    expect(taskCard('X')).toHaveClass('completed');
+    expect(taskCard('Y')).not.toHaveClass('completed');
   });
 });
 

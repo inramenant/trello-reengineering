@@ -62,3 +62,9 @@
 .task-list div{
     min-height: 30px;
 }
+/* The drop zone itself needs a height, otherwise an empty column is 0px tall
+   and cannot receive a dragged card (LEGACY-BUG 6). */
+.task-list {
+    min-height: 60px;
+    flex-grow: 1;
+}
