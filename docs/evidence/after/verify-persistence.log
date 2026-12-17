@@ -1,0 +1,78 @@
+
+> trello-reengineered@0.2.0 verify
+> npm run lint && npm run coverage && npm run build
+
+
+> trello-reengineered@0.2.0 lint
+> eslint . --max-warnings 0
+
+
+> trello-reengineered@0.2.0 coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.2 C:/Users/inramenant/Desktop/IITU/trello_reeng/repo
+      Coverage enabled with v8
+
+Error: useBoards must be used inside <AppProvider>
+    at useBoards (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/boardContext.js:8:19)
+    at Probe (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/AppContext.test.jsx:7:45)
+    at renderWithHooks (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:20103:13)
+    at beginWork (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\generated\idl\EventListener.js:26:30)
+    at innerInvokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:402:16)
+    at invokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:347:3)
+    at HTMLUnknownElementImpl._dispatch (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:296:9)
+Error: useBoards must be used inside <AppProvider>
+    at useBoards (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/boardContext.js:8:19)
+    at Probe (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/AppContext.test.jsx:7:45)
+    at renderWithHooks (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:20103:13)
+    at beginWork (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\generated\idl\EventListener.js:26:30)
+    at innerInvokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:402:16)
+    at invokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:347:3)
+    at HTMLUnknownElementImpl._dispatch (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:296:9)
+
+ Test Files  4 passed (4)
+      Tests  58 passed (58)
+   Start at  03:24:39
+   Duration  14.87s (tests 84%, environment 12%, setup 2%, import 1%, transform 1%, worker 1%)
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   96.99 |    93.44 |   96.69 |   96.74 |                   
+ src/components    |   94.25 |    93.33 |    92.1 |   93.75 |                   
+  BoardList.jsx    |   80.76 |    83.33 |   72.72 |   78.26 | 23-25,45-46       
+  Column.jsx       |     100 |    83.33 |     100 |     100 | 21                
+ src/domain        |   98.93 |      100 |    98.3 |   98.46 |                   
+  actions.js       |   93.33 |      100 |   92.85 |   92.85 | 10                
+ ...infrastructure |   96.87 |    86.66 |     100 |   98.14 |                   
+  storage.js       |   96.87 |    86.66 |     100 |   98.14 | 135               
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 96.99% ( 258/266 )
+Branches     : 93.44% ( 114/122 )
+Functions    : 96.69% ( 117/121 )
+Lines        : 96.74% ( 208/215 )
+================================================================================
+
+> trello-reengineered@0.2.0 build
+> vite build
+
+[36mvite v8.4.4 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.72 kB │ gzip:  0.40 kB
+dist/assets/index-hbQvLga3.css    4.16 kB │ gzip:  1.09 kB
+dist/assets/index-C4_1SEdM.js   243.98 kB │ gzip: 77.36 kB
+
+[32m✓ built in 95ms[39m
