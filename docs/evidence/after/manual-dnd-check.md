@@ -14,3 +14,13 @@ meaning the cards *inside* the list, not the list itself. An empty column's drop
 area is therefore 0 px tall (`getBoundingClientRect().height === 0`), so no card can
 ever be dropped into an empty column. The CSS is unchanged since `v0.1.0-legacy`,
 so the migration did not introduce this.
+
+## Re-check after the fix (branch `fix/legacy-bugs`), 2026-12-18
+
+Seeded storage with a **legacy v0** payload (no envelope, numeric board id) and reloaded.
+
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 4 | Reload with v0 data in `localStorage` | Migrated to schema v1, board id `"1700000000000"`, board reopened | **Pass** |
+| 5 | Empty column drop zone height | > 0 px | **Pass** (60 px, was 0 px) |
+| 6 | Keyboard drag Task A from Todo into the empty Done column | Todo = B, Done = A | **Pass** (`Todo: Task B`, `Done: Task A`) |
