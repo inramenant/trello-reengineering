@@ -1,0 +1,23 @@
+<section id="governance">
+<div class="head"><p class="eyebrow">3 · Governance</p><h2>Hybrid: fixed gates, iterative increments</h2></div>
+<div class="gates">
+<div class="gate"><h3>G1 · Analysis</h3><p class="note">Baseline frozen, safety net in place</p></div>
+<div class="gate"><h3>G2 · Strategy</h3><p class="note">Alternatives scored, ADRs, plan approved</p></div>
+<div class="gate iter"><h3>G3 · Implementation</h3><p class="note">Delivered as tagged increments</p></div>
+<div class="gate"><h3>G4 · Evaluation</h3><p class="note">Evidence, report, defense</p></div>
+</div>
+<div class="loop"><p><b>Inner loop, once per increment:</b> branch → tests stay green → review → merge --no-ff → tag a release · WIP limit 1 on a Kanban board</p></div>
+<div class="split">
+<div class="bars">
+<div class="bar-row win"><p>Hybrid</p><div class="bar-track"><div class="bar win" style="width:94%"></div></div><p class="value">4.7</p></div>
+<div class="bar-row"><p>Iterative (Scrum)</p><div class="bar-track"><div class="bar" style="width:78%"></div></div><p class="value">3.9</p></div>
+<div class="bar-row"><p>Flow (Kanban)</p><div class="bar-track"><div class="bar" style="width:70%"></div></div><p class="value">3.5</p></div>
+<div class="bar-row"><p>Predictive (Waterfall)</p><div class="bar-track"><div class="bar" style="width:54%"></div></div><p class="value">2.7</p></div>
+</div>
+<div class="col">
+<p class="small"><b>Why hybrid:</b> the course has fixed milestones, but reverse engineering keeps changing the plan. Two of the six defects were found only during implementation.</p>
+<p class="small muted">Scores out of 5 on five weighted criteria (report, section 3.1).</p>
+</div>
+</div>
+<aside>For governance I compared four life-cycle approaches on five weighted criteria. A pure waterfall fits the fixed course milestones but would have frozen a plan that reverse engineering kept changing: two of the six defects were only found during implementation. Pure Scrum has ceremonies a one-person team cannot staff. So I chose a hybrid: four predictive phase gates tied to the deliverables, and inside the implementation gate an iterative loop where each increment is a branch, keeps the tests green, is merged with no-fast-forward and tagged as a release.</aside>
+</section>

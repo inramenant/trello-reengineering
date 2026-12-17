@@ -1,0 +1,11 @@
+<section id="problem">
+<div class="head"><p class="eyebrow">1 · Problem</p><h2>It worked in a demo, and failed as a product</h2></div>
+<div class="cards cols-4">
+<div class="card"><p class="big before">0</p><h3>boards survive a page reload</h3><p class="note">All state lived in memory only</p></div>
+<div class="card"><p class="big before">6</p><h3>functional defects</h3><p class="note">For example, clicking “rename” opened the board instead</p></div>
+<div class="card"><p class="big before">98</p><h3>known vulnerabilities</h3><p class="note">5 critical and 35 high, almost all from the deprecated Create React App toolchain</p></div>
+<div class="card"><p class="big before">10</p><h3>copies of the update logic</h3><p class="note">Spread over 3 components, protected by 0 working tests</p></div>
+</div>
+<p class="small muted">Stakeholders: end users · product owner and maintainer (the author) · future maintainers · operations · course examiner</p>
+<aside>The application worked for a two-minute demo but failed as a product. First, users lost all their boards on every reload, because state lived only in memory. Second, I found six functional defects; for example, clicking the rename button also opened the board, so renaming was impossible. Third, the toolchain, Create React App, is deprecated and pulled in 98 known vulnerabilities. Fourth, the logic that updates boards was copied ten times across three components, with no tests at all. So every change was risky and expensive.</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="implementation">
+<div class="head"><p class="eyebrow">5 · Implementation</p><h2>Delivered as six tagged, releasable steps</h2></div>
+<div class="timeline">
+<div class="step base"><p><span class="tag">v0.1.0-legacy</span></p><h3>Baseline</h3><p class="note">Imported unmodified; metrics, audit and logs captured</p></div>
+<div class="step"><p><span class="tag good">v0.1.1</span></p><h3>Safety net</h3><p class="note">21 characterization tests on the legacy code</p></div>
+<div class="step"><p><span class="tag good">v0.2.0</span></p><h3>Restructure</h3><p class="note">Pure reducer; Vite and Vitest; maintained DnD library</p></div>
+<div class="step"><p><span class="tag good">v0.3.0</span></p><h3>Data layer</h3><p class="note">Versioned storage, migration, backup, kill switch</p></div>
+<div class="step"><p><span class="tag good">v0.4.0</span></p><h3>Quality</h3><p class="note">6 defects fixed; accessible names, keyboard flow</p></div>
+<div class="step"><p><span class="tag good">v0.5.0</span></p><h3>Delivery</h3><p class="note">CI and release workflows, container, rollback rehearsal</p></div>
+</div>
+<div class="callout">
+<h3>One rule held at every commit</h3>
+<p>The characterization suite stays green. A test changes only when a defect is fixed on purpose: its LEGACY-BUG test flips to FIXED in the same commit as the fix.</p>
+</div>
+<p class="small muted">Branch per increment · merges with --no-ff · Conventional Commits · annotated tags · 72 tests, 99.3% statement coverage</p>
+<aside>Implementation followed the roadmap in six tagged steps, each releasable on its own. First I imported the code unmodified and measured it. Then I wrote 21 characterization tests that pin the current behaviour, including the bugs, named LEGACY-BUG. Only then did I refactor: a pure reducer, and the move from Create React App to Vite. Then persistence, then the defect fixes, where each fix flips its LEGACY-BUG test in the same commit, so every behaviour change is explicit in the history. Finally the delivery pipeline.</aside>
+</section>

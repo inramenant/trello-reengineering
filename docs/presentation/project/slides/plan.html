@@ -1,0 +1,13 @@
+<section id="plan">
+<div class="head"><p class="eyebrow">3 · Planning</p><h2>Backlog, estimate and risks</h2></div>
+<div class="cards cols-3">
+<div class="card"><p class="big">71 SP</p><h3>27 backlog items, prioritized with MoSCoW</h3><p class="note">63 SP done. Left: container image build, end-to-end tests, read-only warning banner</p></div>
+<div class="card"><p class="big">114 h</p><h3>PERT three-point estimate</h3><p class="note">σ = 7.3 h, so 100–128 h at about 95% confidence; 6 weeks at 20 h a week, plus a 10% reserve</p></div>
+<div class="card"><p class="big">12</p><h3>risks, scored probability × impact</h3><p class="note">Top three (score 15): data loss on rollback, drag-and-drop untestable in jsdom, explaining AI-assisted code</p></div>
+</div>
+<div class="split">
+<p class="small"><b>Change control:</b> 6 change requests. 3 approved (accessibility, a found defect, the read-only warning), 2 deferred to the roadmap, 1 rejected (ESLint 10).</p>
+<p class="small"><b>Lesson:</b> estimates for manual work do not transfer to AI-assisted delivery. The bottleneck moves to specifying, reviewing and verifying.</p>
+</div>
+<aside>The backlog has 27 items, prioritized with MoSCoW and sized in story points: 63 of 71 points are done. The effort estimate uses PERT three-point estimates per epic: 114 hours expected, with a standard deviation of about 7 hours, so roughly 100 to 128 hours. The risk register has twelve risks; the top three were data loss during a rollback, drag-and-drop that cannot be tested in jsdom, and being able to explain AI-assisted code at this defense. Each has a response, and the first one was later closed by the rollback rehearsal. Changes to scope went through a lightweight change-control process.</aside>
+</section>

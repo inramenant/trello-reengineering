@@ -1,0 +1,19 @@
+<section id="devops">
+<div class="head"><p class="eyebrow">5 · Testing and DevOps</p><h2>Every change passes seven automated gates</h2></div>
+<div class="chips">
+<p class="chip">1 · Install from lockfile</p>
+<p class="chip">2 · Lint: 0 warnings, complexity ≤ 8</p>
+<p class="chip">3 · Tests, coverage ≥ 90%</p>
+<p class="chip">4 · Production build</p>
+<p class="chip">5 · Bundle ≤ 85 kB gzip</p>
+<p class="chip">6 · Audit: no high or critical</p>
+<p class="chip">7 · Smoke test: headers, routing, caching</p>
+</div>
+<div class="cards cols-3">
+<div class="card"><p class="big after">7 / 7</p><h3>stages green for release v0.5.0</h3><p class="note">The stages of the GitHub Actions workflow, run locally by scripts/ci-local.mjs, with a log per stage</p></div>
+<div class="card"><p class="big after">15 / 72</p><h3>tests caught a planted regression</h3><p class="note">A one-line change, never committed, turned the pipeline red at the test stage</p></div>
+<div class="card"><p class="big after">SHA-256</p><h3>checked before every deploy</h3><p class="note">A release is a tar.gz, its checksum, notes from commits and an annotated tag; a tampered archive is refused</p></div>
+</div>
+<p class="small muted">Written but not yet run: the GitHub-hosted workflow and the Docker image build (no repository or Docker host yet).</p>
+<aside>Every change has to pass seven gates: an exact install, lint with complexity and accessibility rules, the tests with a ninety percent coverage gate, the build, a bundle-size budget, a dependency audit, and a smoke test of the served app with its security headers. The same stages are defined as a GitHub Actions workflow; because there is no repository yet, I run them with a local runner that records a log per stage. To prove the gate is real, I planted a one-line regression: fifteen tests caught it and the pipeline went red. Releases are packaged with a checksum that is verified before each deploy.</aside>
+</section>

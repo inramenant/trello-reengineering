@@ -1,0 +1,22 @@
+<section id="debt">
+<div class="head"><p class="eyebrow">2 · Technical debt</p><h2>16 debt items, ranked by (impact × interest) ÷ effort</h2></div>
+<div class="split left-wide">
+<table class="data">
+<tr><th>Debt item</th><th>Score</th><th>Decision</th></tr>
+<tr><td>TD7 · Date.now() as ID: items collide</td><td>9.0</td><td>repaid in v0.4.0</td></tr>
+<tr><td>TD6 · Click events bubble: rename unreachable</td><td>8.0</td><td>repaid in v0.4.0</td></tr>
+<tr class="win"><td>TD1 · No automated tests</td><td>7.5</td><td>repaid first, v0.1.1</td></tr>
+<tr><td>TD3 · Deprecated CRA, 98 vulnerabilities</td><td>5.3</td><td>repaid in v0.2.0</td></tr>
+<tr><td>TD2 · No persistence</td><td>5.0</td><td>repaid in v0.3.0</td></tr>
+<tr><td>TD4 · Shotgun surgery, duplicated updates</td><td>5.0</td><td>repaid in v0.2.0</td></tr>
+<tr><td>TD5 · Archived drag-and-drop library</td><td>4.5</td><td>repaid in v0.2.0</td></tr>
+<tr><td>TD16 · Plain JavaScript, no static types</td><td>1.5</td><td>deferred to roadmap</td></tr>
+</table>
+<div class="callout">
+<h3>The order follows dependencies, not only the score</h3>
+<p>TD1 scores below TD6 and TD7. But without tests, no refactoring can be shown to be safe, so the safety net was repaid first.</p>
+<p><b>13 items repaid · 3 deferred</b> (i18n, browser dialogs, TypeScript)</p>
+</div>
+</div>
+<aside>All sixteen debt items went into a register and were scored: impact times interest, divided by effort. Interest means how much the debt slows down every future change. The score gives a first ranking, but the order of repayment also follows dependencies. The missing tests score lower than two of the defects, yet I repaid them first, because without a safety net I cannot prove that any later refactoring preserves behaviour. Thirteen items were repaid; three low scorers were deliberately deferred to the roadmap.</aside>
+</section>

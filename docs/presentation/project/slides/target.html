@@ -1,0 +1,27 @@
+<section id="target">
+<div class="head"><p class="eyebrow">4 · Target design</p><h2>Layers with dependencies pointing inward</h2></div>
+<div class="split left-wide">
+<div class="layers">
+<div class="layer"><h3>Presentation · src/components</h3><p class="note">BoardList, Board, Column, TaskCard, Task; dndAdapter isolates the drag-and-drop library</p></div>
+<p class="down">↓ calls named actions from useBoards()</p>
+<div class="layer"><h3>Application · src/context</h3><p class="note">AppProvider: useReducer, loads on start, saves on change</p></div>
+<p class="down">↓ dispatches and persists</p>
+<div class="layer-row">
+<div class="layer core"><h3>Domain · src/domain</h3><p class="note">Pure reducer, 13 small handlers, action creators, UUIDs; no React</p></div>
+<div class="layer"><h3>Infrastructure</h3><p class="note">storage.js: versioned envelope, migration v0 → v1, backup key, read-only mode</p></div>
+</div>
+</div>
+<div class="callout">
+<h3>Key decisions (ADRs)</h3>
+<ul>
+<li>Characterization tests first (0001)</li>
+<li>Vite and Vitest replace CRA (0002)</li>
+<li>@hello-pangea/dnd: same API, maintained (0003)</li>
+<li>Pure reducer and Context, no new library (0004)</li>
+<li>Versioned localStorage (0005)</li>
+<li>Stay on React 18 and ESLint 9 for now (0006)</li>
+</ul>
+</div>
+</div>
+<aside>The target design separates four layers. Components only call intention-revealing actions. The application layer owns the reducer and persistence. The domain layer is a pure reducer with no React, so it is unit-tested in isolation. Infrastructure hides storage behind two functions, with a schema version, migrations, a backup for corrupt data and a read-only mode if newer data is found, which is what makes rollback safe. The adapter and storage modules are branch by abstraction: the library or the storage can be swapped later. Each technical decision is recorded as an architecture decision record.</aside>
+</section>

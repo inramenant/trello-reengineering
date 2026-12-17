@@ -1,0 +1,21 @@
+<section id="analysis">
+<div class="head"><p class="eyebrow">2 · Current state</p><h2>No domain layer: three components rebuild the data themselves</h2></div>
+<div class="chain">
+<div class="node store"><h3>AppProvider</h3><p class="note">Holds all boards in useState; nothing is saved</p></div>
+<p class="link">props →</p>
+<div class="node"><h3>Board</h3><p class="note">Rebuilds the columns array</p><p><span class="tag">3 copies</span></p></div>
+<p class="link">props →</p>
+<div class="node"><h3>Column</h3><p class="note">Needs the whole board to change one column</p><p><span class="tag">3 copies</span></p></div>
+<p class="link">props →</p>
+<div class="node"><h3>TaskCard</h3><p class="note">Rebuilds tasks and columns, then sends them up</p><p><span class="tag">4 copies</span></p></div>
+</div>
+<p class="small muted">The update callback is drilled three levels deep; every change sends the whole array back up.</p>
+<div class="stats">
+<div class="stat-box"><p class="num">398</p><p class="label">source lines in 9 files</p></div>
+<div class="stat-box"><p class="num">0</p><p class="label">passing tests (1 failing)</p></div>
+<div class="stat-box"><p class="num">3.32%</p><p class="label">duplicated code, 3 clones</p></div>
+<div class="stat-box"><p class="num">1,356</p><p class="label">installed npm packages</p></div>
+<div class="stat-box"><p class="num">85</p><p class="label">lines in the largest component</p></div>
+</div>
+<aside>I recovered the architecture from the imports and the props, because there was no documentation. The key finding: there is no domain layer. The provider only holds state. Board, Column and TaskCard each rebuild the nested data structure themselves, ten times in total, and pass the whole array back up through a callback drilled three levels deep. That is shotgun surgery and duplicated code. The metrics below were measured with a pinned tool, so I can run exactly the same measurement after the changes. Note that complexity per function is low: the debt is structural, not algorithmic.</aside>
+</section>
