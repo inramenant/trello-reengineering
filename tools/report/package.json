@@ -1,0 +1,11 @@
+{
+  "name": "report-builder",
+  "private": true,
+  "type": "module",
+  "description": "Builds docs/report/technical-report.pdf from the Markdown docs",
+  "dependencies": {
+    "marked": "15.0.12",
+    "mermaid": "11.17.2",
+    "puppeteer-core": "24.43.1"
+  }
+}

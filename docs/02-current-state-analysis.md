@@ -161,12 +161,12 @@ quadrantChart
   quadrant-3 Fill-ins
   quadrant-4 Defer
   TD1 tests: [0.34, 0.63]
-  TD2 persistence: [0.30, 0.95]
+  TD2 persistence: [0.30, 0.88]
   TD3 CRA toolchain: [0.50, 0.75]
   TD4 shotgun surgery: [0.56, 0.56]
-  TD5 archived DnD: [0.27, 0.53]
-  TD6 bubbling bugs: [0.08, 0.82]
-  TD7 Date.now ids: [0.06, 0.52]
+  TD5 archived DnD: [0.30, 0.57]
+  TD6 bubbling bugs: [0.14, 0.80]
+  TD7 Date.now ids: [0.12, 0.52]
   TD9 empty drop zone: [0.16, 0.70]
   TD14 i18n: [0.55, 0.30]
   TD16 TypeScript: [0.75, 0.35]
