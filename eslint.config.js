@@ -6,7 +6,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 
 export default [
-  { ignores: ['dist', 'coverage', 'build', 'tools/metrics/node_modules', 'docs'] },
+  { ignores: ['dist', 'coverage', 'build', '.cache', 'release', 'tools/metrics/node_modules', 'tools/report/node_modules', 'docs'] },
   {
     files: ['**/*.{js,jsx,mjs}'],
     languageOptions: {
