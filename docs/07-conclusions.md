@@ -11,19 +11,19 @@
 3. **The safety net made the change safe.** 21 characterization tests written *before* any
    change pinned the legacy behaviour. They stayed green through restructuring and
    replatforming, and changed only where a defect was fixed on purpose.
-4. **The objectives were met with evidence.** 11 of 12 success criteria are fully met:
+4. **The objectives were met with evidence.** All 12 success criteria are met:
    vulnerabilities 98 → 0, coverage 0% → 99.3%, duplication 3.32% → 0%, defects 6 → 0, build
    6.3 s → 0.73 s, data now survives reloads, and a rollback was rehearsed in 6 s with no data
-   loss. SC11 (CI) is met through the local mirror of the pipeline.
+   loss. CI (SC11) is green on GitHub Actions.
 5. **Governance was useful, not ceremonial.** The hybrid life cycle absorbed two defects that
    were found only during implementation. The change-control process handled a rehearsal
    finding (CR-06) without disturbing the release.
 
 ## 7.2 Limitations
 
-- **CI on GitHub and the container image** are defined but not yet executed: there is no GitHub
-  repository yet, and Docker is not installed on the development machine. All other pipeline
-  stages were executed and recorded locally.
+- **Hosted CI started late.** The repository was published after v0.5.0, so earlier merges were
+  checked only locally. The release workflow's last step, uploading the container image to the
+  registry, failed and is still open. The image has not been scanned for vulnerabilities.
 - **Drag-and-drop** is verified manually in a real browser; there is no automated end-to-end test.
 - **Measurements** come from one machine and single runs. Timings are indicative.
 - **Scale.** The system is small (≈ 560 SLOC after reengineering). The methods transfer to larger
@@ -38,7 +38,7 @@
 
 | Priority | Recommendation | Backlog |
 |---|---|---|
-| 1 | Publish the repository and run the GitHub workflows; build and scan the container image | PB-17, PB-18 |
+| 1 | Fix the container image upload in the release workflow; scan the image | follow-up to PB-18, PB-19 |
 | 2 | Show a banner when storage is read-only, unavailable or recovered | PB-27 (CR-06) |
 | 3 | Add Playwright end-to-end tests for drag-and-drop and the reload flow | PB-21 |
 | 4 | Add export and import of boards as JSON, as a user-controlled backup | roadmap phase 9 |

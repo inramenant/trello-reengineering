@@ -10,18 +10,18 @@
 </ul></div>
 <div class="card"><h3>Limitations</h3>
 <ul>
-<li>GitHub-hosted CI and the container image are not yet run</li>
+<li>Hosted CI started after v0.5.0; the image upload to the registry still fails</li>
 <li>Drag-and-drop is checked by hand; no end-to-end test yet</li>
 <li>A small system, measured on one machine</li>
 <li>Actual hours cannot validate the manual estimate</li>
 </ul></div>
 <div class="card"><h3>Next steps</h3>
 <ul>
-<li>Publish the repository; run hosted CI; build and scan the image</li>
+<li>Fix the image upload, then scan the image</li>
 <li>Warn users when storage is read-only (CR-06)</li>
 <li>Playwright tests for drag-and-drop and reload</li>
 <li>Then TypeScript, React 19 and ESLint 10</li>
 </ul></div>
 </div>
-<aside>To conclude. The incremental strategy worked because the tests came first: every refactoring step could be shown to preserve behaviour, and each release could be rolled back on its own. The quality gates and the rollback rehearsal both caught real problems early. The limitations are honest ones: the hosted pipeline and the container image are defined but not yet executed, drag-and-drop is verified manually, and the system is small. Next steps are to publish and run the hosted pipeline, add the read-only warning, add end-to-end tests, and only then do the larger platform upgrades.</aside>
+<aside>To conclude. The incremental strategy worked because the tests came first: every refactoring step could be shown to preserve behaviour, and each release could be rolled back on its own. The quality gates and the rollback rehearsal both caught real problems early. The limitations are honest ones: hosted CI started only after the last release, the image upload to the registry still fails, drag-and-drop is verified manually, and the system is small. Next steps are to fix that upload and scan the image, add the read-only warning, add end-to-end tests, and only then do the larger platform upgrades.</aside>
 </section>

@@ -1,0 +1,6 @@
+$ npm ci --no-fund --no-audit
+
+added 356 packages in 6s
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+exit code: 0

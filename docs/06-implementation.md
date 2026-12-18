@@ -115,7 +115,11 @@ flowchart LR
 
 - `.github/workflows/ci.yml` runs on every push and pull request; `.github/workflows/release.yml`
   runs on version tags.
-- **Execution evidence.** No GitHub repository exists yet, so the same stages were run by
+- **Hosted runs.** The repository is public at
+  <https://github.com/Inramenant/trello-reengineering>. On 2026-12-18 the CI workflow passed on
+  `main`: both Node versions, the dependency audit, and the container build with its smoke test.
+  The run list is in `docs/evidence/ci/github-actions.md`.
+- **Local runs.** Before the repository was published, the same stages were run by
   `scripts/ci-local.mjs` (`npm run ci:local`). It executes the same commands in the same order and
   writes one log per stage plus a summary to `docs/evidence/ci/`. The smoke stage starts the built
   site on `scripts/serve-static.mjs`, which reads the same header file as the nginx image, and
@@ -141,11 +145,15 @@ failed at step 6 because an ignore pattern hid the evidence folder. The version 
 the pattern fixed in its own commit, and the release re-run. Because the tag is created last, a
 failed release leaves no tag behind.
 
+**On GitHub**, pushing the `v0.5.0` tag ran `release.yml`. It passed the quality gate and created the
+GitHub Release with the archive and checksum. The last step, uploading the container image to the
+registry, failed and is still open.
+
 ## 6.7 Deployment artifact
 
 | Item | Design | Status |
 |---|---|---|
-| `Dockerfile` | Multi-stage: `node:22-alpine` builds, `nginxinc/nginx-unprivileged:1.27-alpine` serves on port 8080 as a non-root user; healthcheck on `/healthz`; build argument `VITE_PERSISTENCE` (kill switch) | Written; not built locally (no Docker on the machine) |
+| `Dockerfile` | Multi-stage: `node:22-alpine` builds, `nginxinc/nginx-unprivileged:1.27-alpine` serves on port 8080 as a non-root user; healthcheck on `/healthz`; build argument `VITE_PERSISTENCE` (kill switch) | Built and smoke-tested in GitHub Actions; not built locally (no Docker on the machine) |
 | `deploy/nginx.conf` | SPA fallback, `no-cache` for `index.html`, one-year `immutable` cache for hashed assets, `server_tokens off` | Behaviour mirrored and tested by the local server |
 | `deploy/security-headers.conf` | CSP (`default-src 'self'`, no inline scripts, `frame-ancestors 'none'`), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, COOP | Verified in the pipeline and in the browser (no CSP violations, including drag-and-drop) |
 
