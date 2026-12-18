@@ -34,7 +34,7 @@ node scripts/deploy-local.mjs v0.5.0
 node scripts/serve-static.mjs .cache/site 8090
 ```
 
-Open `http://localhost:5173` (the dev app) and `http://127.0.0.1:8090` (the "production" site) in the
+Open `http://localhost:3000` (the dev app) and `http://127.0.0.1:8090` (the "production" site) in the
 browser. Clear the 8090 site's storage once beforehand so the demo starts from an empty board list.
 
 | # | Action | What to say | Time |
@@ -46,7 +46,7 @@ browser. Clear the 8090 site's storage once beforehand so the demo starts from a
 | 5 | DevTools → Application → Local Storage: show `{schemaVersion: 1, savedAt, data}` | "The schema version is what makes migration and rollback safe." | 0:20 |
 | 6 | Third terminal: `node scripts/deploy-local.mjs v0.4.0`, reload 8090 | "Rollback: checksum verified, swapped in. The data is still there." | 0:40 |
 | 7 | `node scripts/deploy-local.mjs v0.5.0`, reload | "And forward again: nothing lost." | 0:20 |
-| 8 | Show `docs/evidence/ci/<run>/summary.md` (or run `npm run ci:local` if time allows: about 40 s) | "Seven gates; the negative test in the same folder shows the gate turning red." | 0:40 |
+| 8 | Show the green CI run on GitHub Actions (offline: `docs/evidence/ci/<run>/summary.md`) | "Seven gates; the recorded negative test in `docs/evidence/ci` shows the gate turning red." | 0:40 |
 
 **Fallback if something fails live:** show the recorded evidence instead:
 `docs/evidence/rollback/timeline.txt`, `docs/evidence/rollback/deployments.log`, and the CI run summaries
@@ -84,10 +84,15 @@ rehearsal (v0.5 → v0.4 → v0.2 → v0.5) lost nothing; a verified rollback to
 **What did the rehearsal find?** Finding F1: in read-only mode the app does not warn the user that edits
 will not be saved. Logged as CR-06 / PB-27 (Should, 2 SP), not yet implemented.
 
-**Is CI really running?** The pipeline is defined in `.github/workflows/ci.yml`. There is no hosted
-repository yet, so `scripts/ci-local.mjs` runs the same seven stages locally and records a log per stage.
-The negative test proves the gate works: a planted one-line regression failed 15 of 72 tests. The
-hosted run and the Docker image build are the open part of success criterion SC11.
+**Is CI really running?** Yes, on GitHub Actions: <https://github.com/Inramenant/trello-reengineering/actions>.
+The run on `main` passed on Node 22 and 24, with the audit and the Docker build and smoke test. The
+repository was published after v0.5.0, so earlier merges were checked with the local runner,
+`scripts/ci-local.mjs`. The negative test proves the gate works: a planted one-line regression failed
+15 of 72 tests.
+
+**Why is the Release run red?** It passed the quality gate and created the GitHub Release with the
+archive and checksum. Only the last step, uploading the Docker image to the registry, failed. The same
+image builds and passes its smoke test in CI. (Update this answer once the cause is known.)
 
 **How did you handle security?** Dependency vulnerabilities went from 98 to 0 by leaving the deprecated
 toolchain. The audit is a pipeline gate. The served app sends a strict Content-Security-Policy and other
@@ -111,8 +116,8 @@ documentation, as stated in the report (section 5.9). Every change went through 
 hand-written code: tests, lint, review of each small commit. Be ready to open any file and explain it:
 `src/domain/boardReducer.js`, `src/infrastructure/storage.js`, `src/context/AppContext.jsx`.
 
-**What would you do next?** Publish the repository and run the hosted pipeline; build and scan the
-container image; implement the read-only warning (CR-06); add Playwright tests for drag-and-drop and
+**What would you do next?** Fix the image upload in the release workflow and scan the
+image; implement the read-only warning (CR-06); add Playwright tests for drag-and-drop and
 reload; then TypeScript.
 
 ## 4. Before the defense: checklist

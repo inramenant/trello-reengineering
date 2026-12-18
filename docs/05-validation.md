@@ -15,7 +15,7 @@ Measured on `v0.4.0` unless stated otherwise. Evidence: [`evidence/comparison.md
 | SC8 | JS bundle (gzip) | 77.41 kB | ≤ 85 kB | **77.77 kB** (+0.5%) | ✅ Met | `evidence/after/build.log` |
 | SC9 | Build time | 6.3 s | ≤ legacy | **0.73 s** | ✅ Met | `evidence/after/build.log` |
 | SC10 | Controls without a meaningful accessible name | 12 | 0 | **0** | ✅ Met | `src/__tests__/accessibility.test.jsx` |
-| SC11 | CI green on `main` | none | green on every merge | **7/7 stages green** locally on `main` (release v0.5.0); a negative test proves the gate blocks a regression | ✅ Met locally · GitHub run pending repository | `evidence/release/v0.5.0/ci/`, `evidence/ci/` |
+| SC11 | CI green on `main` | none | green on every merge | **Green** on `main` in GitHub Actions (all 4 jobs) and locally (7/7 stages); a negative test proves the gate blocks a regression | ✅ Met | `evidence/ci/github-actions.md`, `evidence/ci/` |
 | SC12 | Rollback ≤ 10 min, no data loss | not possible | rehearsed | **6 s** to a verified rollback; 5 scenarios, 0 data loss | ✅ Met | `evidence/rollback/README.md` |
 
 ## Quality checks in place
@@ -40,18 +40,19 @@ Measured on `v0.4.0` unless stated otherwise. Evidence: [`evidence/comparison.md
 | XSS | All user text is rendered via React (auto-escaped). No `dangerouslySetInnerHTML`, `eval` or `innerHTML` in `src/` | ✅ (code review) |
 | Untrusted persisted data | Stored JSON is parsed in `try/catch`, structurally validated and migrated. Invalid data is quarantined in a backup key | ✅ (tests) |
 | Secrets | None in the repository. The app has no credentials or API keys | ✅ |
-| HTTP security headers (CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP) | Defined once in `deploy/security-headers.conf`; checked by the pipeline smoke stage; no CSP violations in the browser, including drag-and-drop | ✅ (verified on the local mirror; container build pending Docker) |
+| HTTP security headers (CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP) | Defined once in `deploy/security-headers.conf`; checked by the pipeline smoke stage; no CSP violations in the browser, including drag-and-drop | ✅ (all headers on the local mirror; CSP and `nosniff` also on the container in CI) |
 | Artifact integrity | SHA-256 checksum created at release, verified before every deploy; a tampered archive is refused (rehearsal scenario 5) | ✅ |
-| Container | Multi-stage build, non-root `nginx-unprivileged`, healthcheck, no Node.js in the runtime image | ⏳ written, not yet built (Docker not installed locally) |
+| Container | Multi-stage build, non-root `nginx-unprivileged`, healthcheck, no Node.js in the runtime image | ✅ built and smoke-tested in GitHub Actions; not yet scanned for vulnerabilities |
 
 ## Migration and rollback
 
-See [rollback-plan.md](rollback-plan.md). Rehearsed on 2026-12-18: v0.5.0 → v0.4.0 → v0.2.0 → v0.5.0, plus newer-schema and tampered-artifact scenarios, all passed ([evidence](evidence/rollback/README.md)). **Result: 11 of 12 success criteria are fully met. SC11 (CI) is met locally; its GitHub-hosted run and the container image build are outstanding.**
+See [rollback-plan.md](rollback-plan.md). Rehearsed on 2026-12-18: v0.5.0 → v0.4.0 → v0.2.0 → v0.5.0, plus newer-schema and tampered-artifact scenarios, all passed ([evidence](evidence/rollback/README.md)). **Result: all 12 success criteria are met.**
 
 ## Limitations
 
 - Measurements were taken on one machine, in single runs.
 - Drag-and-drop is verified manually; automated e2e coverage is planned (PB-21).
-- The CI workflow has run only through its local mirror (`scripts/ci-local.mjs`); the GitHub-hosted run and the container job need a GitHub repository and Docker.
+- Hosted CI started on 2026-12-18. Earlier merges were checked only locally.
+- The release workflow created the GitHub Release for v0.5.0, but its last step, uploading the container image to the registry, failed ([evidence](evidence/ci/github-actions.md)). The image has not been scanned.
 - In read-only mode (newer schema, storage unavailable) the UI does not warn that edits will not be saved (rehearsal finding F1, backlog PB-27).
 - localStorage is per-browser and per-device and has no sync. Clearing site data deletes boards, which is inherent to the chosen persistence (ADR-0005).

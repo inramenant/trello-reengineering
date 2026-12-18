@@ -94,9 +94,9 @@ Size is in story points (Fibonacci).
 | PB-14 | E5 | Unique IDs (#5) | Must | 1 | Done · v0.4.0 |
 | PB-15 | E5 | Empty column accepts drops (#6) | Must | 1 | Done · v0.4.0 |
 | PB-16 | E6 Accessibility | Every control named, board list keyboard-operable, jsx-a11y in gate (CR-01) | Should | 3 | Done · v0.4.0 |
-| PB-17 | E7 DevOps | GitHub Actions CI: lint, test + coverage gate, build, audit on every push/PR | Must | 3 | Done (local) · v0.5.0. Workflow written; local mirror green; GitHub run pending |
-| PB-18 | E7 | Docker image (multi-stage, nginx, security headers) | Should | 3 | In progress: Dockerfile + nginx written; image build pending Docker |
-| PB-19 | E7 | Release workflow: tag → build → GitHub Release with artifact | Should | 2 | Done (local) · v0.5.0: `release-local.mjs` (tag, tar.gz, SHA-256, notes) |
+| PB-17 | E7 DevOps | GitHub Actions CI: lint, test + coverage gate, build, audit on every push/PR | Must | 3 | Done · v0.5.0. Green locally and on GitHub Actions (2026-12-18) |
+| PB-18 | E7 | Docker image (multi-stage, nginx, security headers) | Should | 3 | Done · 2026-12-18: image built and smoke-tested in GitHub Actions |
+| PB-19 | E7 | Release workflow: tag → build → GitHub Release with artifact | Should | 2 | Done · v0.5.0: GitHub Release with archive and SHA-256. Image upload to the registry failed (open) |
 | PB-20 | E7 | Rollback rehearsal recorded (v0.5 → v0.4 → v0.2 → v0.5, data intact) | Must | 2 | Done · 2026-12-18 |
 | PB-21 | E7 | End-to-end DnD test (Playwright) replaces the manual check | Could | 3 | To do |
 | PB-22 | E8 Docs | Problem, analysis, governance, strategy, ADRs | Must | 5 | Done |
@@ -106,7 +106,7 @@ Size is in story points (Fibonacci).
 | PB-27 | E4 | Visible banner when storage is read-only, unavailable or recovered (rehearsal finding F1, CR-06) | Should | 2 | To do |
 | PB-26 | n/a | i18n (TD14) · TypeScript (TD16) · React 19 (CR-03) · backend sync | Won't (this release) | n/a | Roadmap |
 
-**Totals:** 71 SP committed (PB-01…PB-24 and PB-27): 63 SP done, 8 SP remaining (PB-18 image build, PB-21, PB-27).
+**Totals:** 71 SP committed (PB-01…PB-24 and PB-27): 66 SP done, 5 SP remaining (PB-21, PB-27).
 
 ## 3.4 Effort estimation
 
@@ -176,7 +176,7 @@ gantt
 | M4 Modern toolchain | G3 | Vite/Vitest, 0 vulnerabilities, tests green | tag `v0.2.0` |
 | M5 Persistence | G3 | Reload keeps data; migration tested | tag `v0.3.0` |
 | M6 Defect-free | G3 | All `LEGACY-BUG` tests flipped | tag `v0.4.0` |
-| M7 Delivery pipeline | G4 | CI green on `main`; image built; rollback rehearsed | `docs/evidence/ci`, `docs/evidence/rollback` (image build pending Docker) |
+| M7 Delivery pipeline | G4 | CI green on `main`; image built; rollback rehearsed | `docs/evidence/ci` (including `github-actions.md`), `docs/evidence/rollback` |
 | M8 Defense | G4 | Report, slides, demo submitted | PDF, slides |
 
 ## 3.6 Responsibilities (RACI)

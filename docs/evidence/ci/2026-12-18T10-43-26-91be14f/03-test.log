@@ -1,0 +1,91 @@
+$ npm run coverage
+
+> trello-reengineered@0.5.0 coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.2 C:/Users/inramenant/Desktop/IITU/trello_reeng/repo
+      Coverage enabled with v8
+
+ ✓ src/infrastructure/storage.test.js (10 tests) 12ms
+ ✓ src/domain/ids.test.js (1 test) 13ms
+ ✓ src/domain/boardReducer.test.js (29 tests) 11ms
+ ✓ src/context/AppContext.test.jsx (4 tests) 43ms
+ ✓ src/__tests__/accessibility.test.jsx (5 tests) 330ms
+ ✓ src/__tests__/characterization.test.jsx (23 tests) 17268ms
+   ✓ board list (7)
+     ✓ renames a board (unreachable in the legacy version) 561ms
+     ✓ boards, columns and tasks survive a reload 808ms
+   ✓ board and columns (7)
+     ✓ opens a board and returns to the list 305ms
+     ✓ adds columns in order and ignores blank names 761ms
+     ✓ a rejected blank name clears the input and names are trimmed 653ms
+     ✓ renaming a column to a blank name keeps the old name 1097ms
+     ✓ renames a column 1089ms
+     ✓ deletes a column together with its tasks after confirmation 946ms
+     ✓ board content survives navigating back to the list and in again 1013ms
+   ✓ tasks (6)
+     ✓ adds tasks to the end of a column and ignores blank titles 1007ms
+     ✓ renames a task 1106ms
+     ✓ deletes a task without confirmation 866ms
+     ✓ toggles completion 1023ms
+     ✓ adds a description to a task 1166ms
+     ✓ tasks created in the same millisecond stay independent 1178ms
+   ✓ drag and drop (onDragEnd) (3)
+     ✓ reorders inside a column 782ms
+     ✓ moves a task to another column at the drop index 882ms
+     ✓ dropping outside any column changes nothing 884ms
+
+ Test Files  6 passed (6)
+      Tests  72 passed (72)
+   Start at  15:43:35
+   Duration  18.38s (tests 78%, environment 15%, setup 2%, transform 2%, import 2%, worker 1%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   99.28 |    93.22 |     100 |   99.55 |                   
+ src               |     100 |      100 |     100 |     100 |                   
+  App.jsx          |     100 |      100 |     100 |     100 |                   
+ src/components    |     100 |    96.15 |     100 |     100 |                   
+  Board.jsx        |     100 |      100 |     100 |     100 |                   
+  BoardList.jsx    |     100 |      100 |     100 |     100 |                   
+  Column.jsx       |     100 |       75 |     100 |     100 | 19                
+  Task.jsx         |     100 |      100 |     100 |     100 |                   
+  TaskCard.jsx     |     100 |      100 |     100 |     100 |                   
+  dndAdapter.js    |     100 |      100 |     100 |     100 |                   
+ src/context       |     100 |      100 |     100 |     100 |                   
+  AppContext.jsx   |     100 |      100 |     100 |     100 |                   
+  boardContext.js  |     100 |      100 |     100 |     100 |                   
+ src/domain        |     100 |     97.5 |     100 |     100 |                   
+  actions.js       |     100 |      100 |     100 |     100 |                   
+  boardReducer.js  |     100 |    97.43 |     100 |     100 | 99                
+  ids.js           |     100 |      100 |     100 |     100 |                   
+ ...infrastructure |   96.87 |    86.66 |     100 |   98.14 |                   
+  storage.js       |   96.87 |    86.66 |     100 |   98.14 | 135               
+-------------------|---------|----------|---------|---------|-------------------
+Error: useBoards must be used inside <AppProvider>
+    at useBoards (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/boardContext.js:8:19)
+    at Probe (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/AppContext.test.jsx:7:45)
+    at renderWithHooks (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:20103:13)
+    at beginWork (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\generated\idl\EventListener.js:26:30)
+    at innerInvokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:402:16)
+    at invokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:347:3)
+    at HTMLUnknownElementImpl._dispatch (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:296:9)
+Error: useBoards must be used inside <AppProvider>
+    at useBoards (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/boardContext.js:8:19)
+    at Probe (C:/Users/inramenant/Desktop/IITU/trello_reeng/repo/src/context/AppContext.test.jsx:7:45)
+    at renderWithHooks (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:20103:13)
+    at beginWork (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\generated\idl\EventListener.js:26:30)
+    at innerInvokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:402:16)
+    at invokeEventListeners (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:347:3)
+    at HTMLUnknownElementImpl._dispatch (C:\Users\inramenant\Desktop\IITU\trello_reeng\repo\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:296:9)
+
+exit code: 0

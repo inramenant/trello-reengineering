@@ -22,7 +22,7 @@ backup and a kill switch was added. The six defects and twelve accessibility gap
 and a CI/CD pipeline, release workflow and hardened container definition were built. Each
 increment was released as a Git tag, from `v0.1.0-legacy` to `v0.5.0`.
 
-**Results.** 11 of 12 measurable success criteria are fully met:
+**Results.** All 12 measurable success criteria are met:
 
 | Metric | Before | After |
 |---|---|---|
@@ -35,9 +35,9 @@ increment was released as a Git tag, from `v0.1.0-legacy` to `v0.5.0`.
 | Data survives reload | no | **yes, versioned** |
 | Rehearsed rollback | not possible | **6 s, no data loss** |
 
-The CI pipeline (SC11) has been executed through a faithful local mirror, including a deliberate
-failing run. Its GitHub-hosted execution and the container build await a public repository and
-a Docker host.
+The CI pipeline (SC11) passes on GitHub Actions, including the container build, and a deliberate
+failing run showed that it blocks regressions. One step is open: the release workflow created the
+GitHub Release but failed to upload the container image to the registry.
 
-**Recommendation.** Publish the repository and run the hosted pipeline, then add end-to-end
+**Recommendation.** Fix the image upload and scan the image, then add end-to-end
 drag-and-drop tests and a read-only warning banner, before any larger platform upgrade.
